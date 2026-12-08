@@ -113,7 +113,8 @@
     var lh = sideL.offsetHeight;
     var rh = sideR.offsetHeight;
     var stage = hero.getBoundingClientRect();
-    var fit = stage.width / 1440 || 1;
+    var stageW = hero.offsetWidth || stage.width || 1;
+    var fit = stage.width / stageW || 1;
     function view(b) {
       return {
         l: stage.left + b.l * fit,
@@ -128,7 +129,7 @@
     var boxR = view({ l: x + 20, r: x + 20 + rw, t: 54, b: 54 + rh });
     var obstacles = settledObstacles();
     var leftOk = lw + 24 <= x && labelFits(boxL, obstacles) && !boxesHit(boxL, boxR);
-    var rightOk = rw + 24 <= 1440 - x && labelFits(boxR, obstacles);
+    var rightOk = rw + 24 <= stageW - x && labelFits(boxR, obstacles);
     sideL.style.visibility = leftOk ? "visible" : "hidden";
     sideR.style.visibility = rightOk ? "visible" : "hidden";
   }
@@ -215,7 +216,12 @@
     if (dragging.kind === "hero") {
       var span = mobile() ? (676 - 72) : (920 - 48);
       var delta = mobile() ? (e.clientY - dragging.y) : (e.clientX - dragging.x);
-      var k = clamp(Math.round(dragging.k + delta / (span / 5)), 0, 5);
+      var fit = 1;
+      if (!mobile()) {
+        var rect = hero.getBoundingClientRect();
+        fit = rect.width / (hero.offsetWidth || rect.width) || 1;
+      }
+      var k = clamp(Math.round(dragging.k + delta / ((span / 5) * fit)), 0, 5);
       paintHero(k, false);
     } else if (dragging.kind === "ivote") {
       var win = document.getElementById("iv-win");
