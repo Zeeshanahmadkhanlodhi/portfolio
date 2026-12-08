@@ -52,6 +52,7 @@
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   </header>
 
+  <div class="ship-side">
   <h1 class="name d">Zeeshan Ahmad</h1>
   <p class="role"><b>Chief Software Engineer at AdventEHR</b><span class="dsk"> · </span><br class="mob">6+ years<i class="src">CV</i><span class="mob"> · </span><br class="dsk">Newcastle upon Tyne. I take web, mobile and AI products from brief to shipped.
     <span class="chips"><span class="surf web">Web</span><span class="surf">Mobile</span><span class="surf ai">AI</span></span>
@@ -75,7 +76,9 @@
     </div>
     <p class="foot-eq">s(t) = 2λ√(αt)<span class="dsk">, the moving boundary the paper models</span><span class="mob">, the boundary the paper models</span> · <a href="https://doi.org/10.1109/HOLM56222.2024.10768556">DOI</a></p>
   </figure>
+  </div>
 
+  <div class="proto-side">
   <section class="proj" id="next" aria-label="Your project">
     <div class="kick">Next on the track</div>
     <h2 class="d">Your product</h2>
@@ -89,6 +92,7 @@
     </div>
     <a class="cta" href="mailto:zeeshanahmad.developer@gmail.com?subject=New%20project">Start a project <span aria-hidden="true">→</span></a>
   </section>
+  </div>
 
   <div class="ba" id="hero-ba" hidden>
     <span class="m">Reduced motion</span>
@@ -210,15 +214,15 @@
     <div class="line"></div>
     <div class="done"></div>
     <span class="span4 dsk">4 months, Month 0 → launch <i class="src">CV</i></span>
-    <span class="tk on" data-p="0" style="--dx:0px;--my:195px"></span>
+    <span class="tk on" data-p="0" style="--dx:0px;--my:248px"></span>
     <span class="tl" style="--lx:0px"><b>Month 0</b>brief</span>
-    <span class="tk" data-p="0.25" style="--dx:568px;--my:713px"></span>
+    <span class="tk" data-p="0.25" style="--dx:568px;--my:794px"></span>
     <span class="tl" style="--lx:544px"><b>Month 1</b></span>
-    <span class="tk" data-p="0.5" style="--dx:803px;--my:927px"></span>
+    <span class="tk" data-p="0.5" style="--dx:803px;--my:1020px"></span>
     <span class="tl" style="--lx:779px"><b>Month 2</b></span>
-    <span class="tk" data-p="0.75" style="--dx:984px;--my:1092px"></span>
+    <span class="tk" data-p="0.75" style="--dx:984px;--my:1194px"></span>
     <span class="tl" style="--lx:960px"><b>Month 3</b></span>
-    <span class="tk end" data-p="1" style="--dx:1136px;--my:1231px"></span>
+    <span class="tk end" data-p="1" style="--dx:1136px;--my:1340px"></span>
     <span class="tl" style="--lx:1016px;--ta:right"><b>Jun 2025</b>Launch</span>
   </div>
 </section>
@@ -344,9 +348,9 @@
       </div>
     </div>
     <div class="shipwrap">
-      <picture class="shot" id="iv-picture" hidden>
+      <picture class="shot" id="iv-picture" hidden draggable="false">
         <source id="iv-avif" srcset="assets/img/ivote/signin.avif" type="image/avif">
-        <img id="iv-shot" src="assets/img/ivote/signin.webp" width="480" height="1020" alt="iVote Android screen. The picture appears as the front moves past the brief.">
+        <img id="iv-shot" draggable="false" src="assets/img/ivote/signin.webp" width="480" height="1020" alt="iVote Android screen. The picture appears as the front moves past the brief.">
       </picture>
       <p class="cap" id="iv-cap"></p>
       <div class="iv-out">
@@ -391,7 +395,7 @@
     <dt>Built with</dt><dd>Flutter / Dart. Android on Google Play. July 2023. <i class="src">Repo</i> <i class="src">Play Store</i></dd>
     <dt>Store line</dt><dd>“Voter app: Easy voting, info, reporting.”</dd>
   </dl>
-  <div class="strip">
+  <div class="strip" tabindex="0" aria-label="iVote store screenshots">
     <picture class="shot"><source srcset="assets/img/ivote/elections.avif" type="image/avif"><img src="assets/img/ivote/elections.webp" width="480" height="1020" alt="iVote elections screen, demo data." loading="lazy" decoding="async"></picture>
     <picture class="shot"><source srcset="assets/img/ivote/signin.avif" type="image/avif"><img src="assets/img/ivote/signin.webp" width="480" height="1020" alt="iVote sign-in screen." loading="lazy" decoding="async"></picture>
     <picture class="shot"><source srcset="assets/img/ivote/debates.avif" type="image/avif"><img src="assets/img/ivote/debates.webp" width="480" height="1020" alt="iVote issue debate screen, demo data." loading="lazy" decoding="async"></picture>
@@ -462,8 +466,8 @@
       <p>Based in Newcastle upon Tyne. I ship the web app, the mobile app, and the AI features inside them — one API, one login, one team. Does this give the user minutes back, or take minutes away? That is still the test. I build AI that cites its sources, keeps a human in the loop for judgement calls, and does the boring parts well.<i class="src">Site</i></p>
       <p>MSc Artificial Intelligence and Data Science, University of Hull, Sep 2024 – Aug 2025. BS Software Engineering, Sarhad University of Science, Sep 2017 – Sep 2021.<i class="src">CV</i></p>
     </div>
-    <div class="skills" aria-label="Skills">
-      <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">Flutter</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">RAG</span>
+    <div class="skills" role="list" aria-label="Skills">
+      <span class="tag" role="listitem">React</span><span class="tag" role="listitem">TypeScript</span><span class="tag" role="listitem">Next.js</span><span class="tag" role="listitem">Laravel</span><span class="tag" role="listitem">PHP</span><span class="tag" role="listitem">Node.js</span><span class="tag" role="listitem">Python</span><span class="tag" role="listitem">Flutter</span><span class="tag" role="listitem">AWS</span><span class="tag" role="listitem">Docker</span><span class="tag" role="listitem">Kubernetes</span><span class="tag" role="listitem">RAG</span>
     </div>
   </div>
 </section>
@@ -563,10 +567,10 @@
     <p class="kicker">Contact</p>
     <h2 id="contact-title" class="d">Building something?</h2>
     <p class="lede-lg">A small number of web, mobile and AI projects at a time. Startups and healthcare. Based in Newcastle upon Tyne, UK time. Contract rate $39/hour. Available.<i class="src">Site</i></p>
-    <a class="linkrow" href="mailto:zeeshanahmad.developer@gmail.com"><span>Email</span> zeeshanahmad.developer@gmail.com</a>
-    <a class="linkrow" href="https://www.linkedin.com/in/zeeshanahmad001/"><span>LinkedIn</span> zeeshanahmad001</a>
-    <a class="linkrow" href="https://github.com/Zeeshanahmadkhanlodhi"><span>GitHub</span> Zeeshanahmadkhanlodhi</a>
-    <a class="linkrow" href="cv.pdf"><span>CV</span> Download the PDF</a>
+    <a class="linkrow" href="mailto:zeeshanahmad.developer@gmail.com"><span>Email</span><span class="val">zeeshanahmad.developer@gmail.com</span></a>
+    <a class="linkrow" href="https://www.linkedin.com/in/zeeshanahmad001/"><span>LinkedIn</span><span class="val">zeeshanahmad001</span></a>
+    <a class="linkrow" href="https://github.com/Zeeshanahmadkhanlodhi"><span>GitHub</span><span class="val">Zeeshanahmadkhanlodhi</span></a>
+    <a class="linkrow" href="cv.pdf" download="ZeeshanAhmad-CV.pdf"><span>CV</span><span class="val">Download the PDF</span></a>
     <div class="facts">
       <div><b>Based</b> Newcastle upon Tyne</div>
       <div><b>Engagement</b> Contract and project</div>
@@ -579,7 +583,7 @@
 
 <footer>
   <span>© <span id="year">2026</span> Zeeshan Ahmad, Newcastle upon Tyne. Minutes back, or it does not ship.</span>
-  <span><a href="#about">About</a> · <a href="#services">Services</a> · <a href="#projects">All repositories</a> · <a href="cv.pdf">CV</a> · <a href="#top">Top</a></span>
+  <span><a href="#about">About</a> · <a href="#services">Services</a> · <a href="#projects">All repositories</a> · <a href="cv.pdf" download="ZeeshanAhmad-CV.pdf">CV</a> · <a href="#top">Top</a></span>
 </footer>
 
 <div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
@@ -591,7 +595,7 @@
   <a href="#about">About</a>
   <a href="#services">Services</a>
   <a href="#projects">All repositories</a>
-  <a href="cv.pdf">Download CV</a>
+  <a href="cv.pdf" download="ZeeshanAhmad-CV.pdf">Download CV</a>
 </div>
 <script src="assets/js/site.js"></script>
 </body>

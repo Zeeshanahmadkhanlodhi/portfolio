@@ -70,9 +70,14 @@
   var dragging = null;
   function pointerDown(e, kind) {
     if (e.button !== undefined && e.button !== 0) return;
+    if (e.cancelable) e.preventDefault();
     dragging = { kind: kind, id: e.pointerId, x: e.clientX, y: e.clientY, k: heroK, p: ivoteP, moved: false };
     e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.currentTarget.focus) e.currentTarget.focus({ preventScroll: true });
   }
+  document.addEventListener("dragstart", function (e) {
+    if (dragging) e.preventDefault();
+  });
   heroHandle.addEventListener("pointerdown", function (e) { pointerDown(e, "hero"); });
   window.addEventListener("pointermove", function (e) {
     if (!dragging || dragging.id !== e.pointerId) return;
@@ -125,10 +130,10 @@
 
   function paintRs(p) {
     var mob = mobile();
-    var A = mob ? 200 : 48;
-    var B = mob ? 1236 : 1184;
+    var A = mob ? 248 : 48;
+    var B = mob ? 1340 : 1184;
     var landed = p >= 0.98;
-    var x = (rsMode === "after") ? (A + B) / 2 : (rsMode === "before") ? A : lerp(A, B, Math.sqrt(clamp(p, 0, 1)));
+    var x = (rsMode === "after") ? B : (rsMode === "before") ? A : lerp(A, B, Math.sqrt(clamp(p, 0, 1)));
     if (rsMode === "after" || rsMode === "before") landed = rsMode === "after";
     rs.style.setProperty(mob ? "--y" : "--x", x + "px");
     rs.classList.toggle("is-landed", landed);
@@ -172,7 +177,7 @@
       var win = document.getElementById("iv-win");
       var w = win ? win.clientWidth : 390;
       var L = 20, R = w - 20;
-      if (ivMode === "after") x = (L + R) / 2;
+      if (ivMode === "after") x = R;
       else if (ivMode === "before") x = L;
       else x = lerp(L, R, Math.sqrt(ivoteP));
       iv.style.setProperty("--x", x + "px");
@@ -185,7 +190,6 @@
         { file: "elections", alt: "iVote Android elections screen from the Google Play listing. The screen uses demo data.", cap: "Elections · store screenshot, demo data" }
       ];
       var frame = landed ? frames[3] : (ivoteP >= 0.25 ? frames[1] : null);
-      if (ivMode === "after") frame = frames[2];
       var pic = document.getElementById("iv-shot");
       var avif = document.getElementById("iv-avif");
       var cap = document.getElementById("iv-cap");
@@ -199,7 +203,7 @@
       }
     } else {
       var L2 = 48, R2 = 1392;
-      if (ivMode === "after") x = (L2 + R2) / 2;
+      if (ivMode === "after") x = R2;
       else if (ivMode === "before") x = L2;
       else x = lerp(L2, R2, Math.sqrt(ivoteP));
       iv.style.setProperty("--x", x + "px");
@@ -219,6 +223,11 @@
     if (handle) {
       handle.setAttribute("aria-valuenow", String(idx));
       handle.setAttribute("aria-valuetext", IV_COPY[idx].text);
+    }
+    var grabNow = document.getElementById("iv-grab");
+    if (grabNow) {
+      grabNow.setAttribute("aria-valuenow", String(idx));
+      grabNow.setAttribute("aria-valuetext", IV_COPY[idx].text);
     }
     var now = document.getElementById("iv-now");
     if (now) now.textContent = landed ? "Jul 2023 · shipped" : IV_COPY[idx].label;
@@ -270,7 +279,10 @@
   if (grab) {
     grab.addEventListener("keydown", ivKeys);
     grab.addEventListener("pointerdown", function (e) { pointerDown(e, "ivote"); });
+    grab.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
+  var ivShot = document.getElementById("iv-shot");
+  if (ivShot) ivShot.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
   function dismissHint() {
     var hint = document.getElementById("iv-hint");
@@ -322,11 +334,17 @@
   var closer = document.getElementById("menu-close");
   var mainEl = document.getElementById("main");
   var footEl = document.querySelector("footer");
+  var skipEl = document.querySelector(".skip");
+  function menuItems() {
+    return Array.prototype.slice.call(sheet.querySelectorAll("button, a[href]"));
+  }
   function closeMenu() {
+    if (sheet.hidden) return;
     sheet.hidden = true;
     menuBtn.setAttribute("aria-expanded", "false");
     mainEl.inert = false;
     footEl.inert = false;
+    if (skipEl) skipEl.inert = false;
     menuBtn.focus();
   }
   function openMenu() {
@@ -334,13 +352,21 @@
     menuBtn.setAttribute("aria-expanded", "true");
     mainEl.inert = true;
     footEl.inert = true;
+    if (skipEl) skipEl.inert = true;
     closer.focus();
   }
   menuBtn.addEventListener("click", openMenu);
   closer.addEventListener("click", closeMenu);
   sheet.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !sheet.hidden) closeMenu();
+  sheet.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(); return; }
+    if (e.key !== "Tab") return;
+    var items = menuItems();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
   /* ---------- directory search ---------- */
