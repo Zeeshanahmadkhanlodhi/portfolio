@@ -54,6 +54,44 @@
       tk.classList.toggle("on", i <= heroK);
       tk.classList.toggle("cur", i === heroK);
     });
+    placeHeroSides();
+  }
+  function placeHeroSides() {
+    var sideL = hero.querySelector(".side.l");
+    var sideR = hero.querySelector(".side.r");
+    if (!sideL || !sideR) return;
+    sideL.style.top = "";
+    sideL.style.left = "";
+    sideL.style.right = "";
+    sideL.style.width = "";
+    sideL.style.whiteSpace = "";
+    sideR.style.top = "";
+    sideR.style.width = "";
+    sideR.style.whiteSpace = "";
+    if (!mobile() || heroK !== 0) return;
+    var stage = hero.getBoundingClientRect();
+    var brand = hero.querySelector(".mark").getBoundingClientRect();
+    var menu = document.getElementById("menu-btn").getBoundingClientRect();
+    sideL.style.whiteSpace = "nowrap";
+    sideL.style.width = "auto";
+    sideL.style.right = "auto";
+    sideL.style.top = Math.round(brand.top - stage.top) + "px";
+    sideL.style.left = "0px";
+    var w = sideL.offsetWidth;
+    var gapL = (brand.right - stage.left) + 28;
+    var gapR = (menu.left - stage.left) - 28 - w;
+    var room = menu.left - brand.right;
+    var handleLeft = heroHandle.getBoundingClientRect().left - stage.left;
+    var prefer = room < 320 ? (gapL + gapR) / 2 : (handleLeft - w - 20);
+    var left = Math.max(gapL, Math.min(Math.max(gapL, gapR), prefer));
+    sideL.style.left = Math.round(left) + "px";
+    var name = hero.querySelector(".name").getBoundingClientRect();
+    if (name.right > stage.right - 96) {
+      sideR.style.whiteSpace = "normal";
+      sideR.style.width = "72px";
+      sideR.style.right = "8px";
+      sideR.style.top = Math.round(name.bottom - stage.top + 8) + "px";
+    }
   }
   function stepHero(e) {
     var next = heroK;
@@ -128,10 +166,48 @@
     window.scrollTo({ top: top + total * p, behavior: reduce ? "auto" : "smooth" });
   }
 
+  function layoutRsMobile() {
+    var notes = rs.querySelector(".rs-notes");
+    var pre = document.getElementById("rs-pre");
+    var out = document.getElementById("rs-out");
+    var future = rs.querySelector(".future");
+    pre.style.top = "";
+    out.style.top = "";
+    future.style.top = "";
+    rs.style.minHeight = "";
+    rs.querySelectorAll(".tk[data-p]").forEach(function (tk) { tk.style.top = ""; });
+    var notesBottom = notes.offsetTop + notes.offsetHeight;
+    var preTop = Math.max(1072, notesBottom + 36);
+    pre.style.top = preTop + "px";
+    out.style.top = preTop + "px";
+    var blockBottom = preTop + Math.max(pre.offsetHeight, out.offsetHeight);
+    var end = Math.max(1340, blockBottom + 28);
+    var futureTop = Math.max(1420, end + 72);
+    future.style.top = futureTop + "px";
+    rs.style.minHeight = Math.max(1680, futureTop + future.offsetHeight + 80) + "px";
+    if (end > 1340) {
+      rs.querySelectorAll(".tk[data-p]").forEach(function (tk) {
+        var at = 248 + (end - 248) * Math.sqrt(+tk.getAttribute("data-p"));
+        tk.style.top = Math.round(at) + "px";
+      });
+    }
+    return end;
+  }
+  function clearRsMobileLayout() {
+    var pre = document.getElementById("rs-pre");
+    var out = document.getElementById("rs-out");
+    var future = rs.querySelector(".future");
+    if (pre) pre.style.top = "";
+    if (out) out.style.top = "";
+    if (future) future.style.top = "";
+    rs.style.minHeight = "";
+    rs.querySelectorAll(".tk[data-p]").forEach(function (tk) { tk.style.top = ""; });
+  }
   function paintRs(p) {
     var mob = mobile();
     var A = mob ? 248 : 48;
-    var B = mob ? 1340 : 1184;
+    var B = mob ? layoutRsMobile() : 1184;
+    if (!mob) clearRsMobileLayout();
     var landed = p >= 0.98;
     var x = (rsMode === "after") ? B : (rsMode === "before") ? A : lerp(A, B, Math.sqrt(clamp(p, 0, 1)));
     if (rsMode === "after" || rsMode === "before") landed = rsMode === "after";
