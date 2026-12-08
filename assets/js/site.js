@@ -180,7 +180,7 @@
       if (notes) notes.style.width = Math.max(0, R - x - 28) + "px";
       var frames = [
         null,
-        { file: "signin", alt: "iVote Android sign-in screen from the Google Play listing. The screen uses demo data.", cap: "Sign-in · Android 1.0.9, store record 4 Jul 2023" },
+        { file: "signin", alt: "iVote Android sign-in screen from the Google Play listing. The screen uses demo data.", cap: "Sign-in · Android 1.0.9, July 2023" },
         { file: "debates", alt: "iVote Android issue debate screen from the Google Play listing. The screen uses demo data.", cap: "Issue debates · store screenshot" },
         { file: "elections", alt: "iVote Android elections screen from the Google Play listing. The screen uses demo data.", cap: "Elections · store screenshot, demo data" }
       ];
