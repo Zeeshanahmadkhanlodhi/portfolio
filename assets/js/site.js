@@ -37,7 +37,7 @@
 
   function heroPos(k) {
     if (mobile()) {
-      var end = window.matchMedia("(max-width: 430px)").matches ? 900 : 676;
+      var end = window.matchMedia("(max-width: 430px)").matches ? 640 : 676;
       return 72 + k * (end - 72) / 5;
     }
     return 48 + k * (920 - 48) / 5;
@@ -68,46 +68,122 @@
     var sideL = hero.querySelector(".side.l");
     var sideR = hero.querySelector(".side.r");
     if (!sideL || !sideR) return;
-    sideL.style.top = "";
-    sideL.style.left = "";
-    sideL.style.right = "";
-    sideL.style.width = "";
-    sideL.style.whiteSpace = "";
-    sideR.style.top = "";
-    sideR.style.width = "";
-    sideR.style.whiteSpace = "";
-    if (!mobile() || heroK !== 0) return;
+    [sideL, sideR].forEach(function (el) {
+      el.style.top = "";
+      el.style.left = "";
+      el.style.right = "";
+      el.style.width = "";
+      el.style.whiteSpace = "";
+      el.style.visibility = "";
+    });
+    if (mobile()) placeMobileSides(sideL, sideR);
+    else placeDesktopSides(sideL, sideR);
+  }
+  function labelFits(box, obstacles) {
+    return !obstacles.some(function (o) { return boxesHit(box, o); });
+  }
+  function boxesHit(a, b) {
+    if (!a || !b || a.w < 2 || a.h < 2 || b.w < 2 || b.h < 2) return false;
+    return !(a.r <= b.l + 1 || a.l >= b.r - 1 || a.b <= b.t + 1 || a.t >= b.b - 1);
+  }
+  function inkBoxes(el) {
+    if (!el || el.closest(".is-future")) return [];
+    var s = getComputedStyle(el);
+    if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return [];
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    return Array.prototype.filter.call(range.getClientRects(), function (r) {
+      return r.width > 1 && r.height > 1;
+    }).map(function (r) {
+      return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height };
+    });
+  }
+  function settledObstacles() {
+    var nodes = hero.querySelectorAll("[data-at]");
+    nodes.forEach(function (el) { el.style.transition = "none"; });
+    void hero.offsetWidth;
+    var boxes = heroObstacles();
+    nodes.forEach(function (el) { el.style.transition = ""; });
+    return boxes;
+  }
+  function placeDesktopSides(sideL, sideR) {
+    var x = heroPos(heroK);
+    var lw = sideL.offsetWidth;
+    var rw = sideR.offsetWidth;
+    var lh = sideL.offsetHeight;
+    var rh = sideR.offsetHeight;
     var stage = hero.getBoundingClientRect();
-    var brand = hero.querySelector(".mark").getBoundingClientRect();
-    var menu = document.getElementById("menu-btn").getBoundingClientRect();
-    sideL.style.whiteSpace = "nowrap";
-    sideL.style.width = "auto";
-    sideL.style.right = "auto";
-    sideL.style.top = Math.round(brand.top - stage.top) + "px";
-    sideL.style.left = "0px";
-    var w = sideL.offsetWidth;
-    var gapL = (brand.right - stage.left) + 28;
-    var gapR = (menu.left - stage.left) - 28 - w;
-    var room = menu.left - brand.right;
-    var handleLeft = heroHandle.getBoundingClientRect().left - stage.left;
-    var prefer = room < 320 ? (gapL + gapR) / 2 : (handleLeft - w - 20);
-    var left = Math.max(gapL, Math.min(Math.max(gapL, gapR), prefer));
-    sideL.style.left = Math.round(left) + "px";
-    var name = hero.querySelector(".name").getBoundingClientRect();
-    if (name.right > stage.right - 120) {
-      sideR.style.whiteSpace = "nowrap";
-      sideR.style.width = "auto";
-      sideR.style.right = "8px";
-      var role = hero.querySelector(".role").getBoundingClientRect();
-      var labelH = sideR.offsetHeight || 16;
-      var gutter = stage.right - role.right;
-      var top = role.top;
-      if (gutter < sideR.offsetWidth + 8) {
-        top = name.bottom + labelH + 4 <= role.top ? name.bottom + 4 : role.bottom + 8;
-      }
-      if (top < name.bottom + 2) top = name.bottom + 4;
-      sideR.style.top = Math.round(top - stage.top) + "px";
+    var fit = stage.width / 1440 || 1;
+    function view(b) {
+      return {
+        l: stage.left + b.l * fit,
+        r: stage.left + b.r * fit,
+        t: stage.top + b.t * fit,
+        b: stage.top + b.b * fit,
+        w: (b.r - b.l) * fit,
+        h: (b.b - b.t) * fit
+      };
     }
+    var boxL = view({ l: x - 20 - lw, r: x - 20, t: 54, b: 54 + lh });
+    var boxR = view({ l: x + 20, r: x + 20 + rw, t: 54, b: 54 + rh });
+    var obstacles = settledObstacles();
+    var leftOk = lw + 24 <= x && labelFits(boxL, obstacles) && !boxesHit(boxL, boxR);
+    var rightOk = rw + 24 <= 1440 - x && labelFits(boxR, obstacles);
+    sideL.style.visibility = leftOk ? "visible" : "hidden";
+    sideR.style.visibility = rightOk ? "visible" : "hidden";
+  }
+  function placeMobileSides(sideL, sideR) {
+    var y = heroPos(heroK);
+    var stage = hero.getBoundingClientRect();
+    function at(el, top) {
+      var w = el.offsetWidth;
+      var h = el.offsetHeight;
+      var right = stage.right - 12;
+      return { l: right - w, r: right, t: stage.top + top, b: stage.top + top + h, w: w, h: h };
+    }
+    var boxL = at(sideL, Math.max(58, y - 52));
+    var boxR = at(sideR, y + 28);
+    var handle = heroHandle.getBoundingClientRect();
+    var handleBox = {
+      l: handle.left, r: handle.right, w: handle.width, h: handle.height,
+      t: stage.top + y - handle.height / 2,
+      b: stage.top + y + handle.height / 2
+    };
+    var proj = hero.querySelector(".proj");
+    var projBox = proj ? {
+      l: stage.left + 20,
+      r: stage.right - 120,
+      t: stage.top + y + 64,
+      b: stage.top + y + 64 + proj.offsetHeight,
+      w: stage.width - 140,
+      h: proj.offsetHeight
+    } : null;
+    var obstacles = settledObstacles();
+    if (projBox) obstacles.push(projBox);
+    obstacles.push(handleBox);
+    var inside = function (b) {
+      return b.l >= stage.left - 1 && b.r <= stage.right + 1 && b.t >= stage.top - 1;
+    };
+    var leftOk = inside(boxL) && labelFits(boxL, obstacles) && !boxesHit(boxL, boxR);
+    var rightOk = inside(boxR) && labelFits(boxR, obstacles);
+    sideL.style.visibility = leftOk ? "visible" : "hidden";
+    sideR.style.visibility = rightOk ? "visible" : "hidden";
+  }
+  function heroObstacles() {
+    var sels = [".mark", ".name", ".role", "#menu-btn", ".top nav a", ".out", ".paper", ".out .lab", ".out .num", ".out .vs", ".out p", ".paper .plab", ".paper img", ".paper figcaption", ".foot-eq"];
+    var out = [];
+    sels.forEach(function (sel) {
+      hero.querySelectorAll(sel).forEach(function (el) {
+        if (sel === "#menu-btn" || sel === ".paper img" || sel === ".top nav a" || sel === ".out" || sel === ".paper") {
+          if (el.closest(".is-future")) return;
+          var s = getComputedStyle(el);
+          if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return;
+          var r = el.getBoundingClientRect();
+          if (r.width > 1 && r.height > 1) out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height });
+        } else inkBoxes(el).forEach(function (b) { out.push(b); });
+      });
+    });
+    return out;
   }
   function stepHero(e) {
     var next = heroK;
