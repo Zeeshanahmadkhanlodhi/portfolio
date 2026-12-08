@@ -1,11 +1,14 @@
 # Zeeshan Ahmad — Portfolio
 
-CTO & Full-Stack Engineer, Newcastle upon Tyne, UK.
-I build web + mobile apps with AI inside, for startups and healthcare.
+Chief Software Engineer at AdventEHR, Newcastle upon Tyne.
+Web, mobile and AI products, from brief to shipped.
 
-- **Live site:** https://zeeshanahmadkhanlodhi.github.io/portfolio/ (GitHub Pages, main branch)
-- **Contract work only** — full web + mobile builds and AI projects, $39/hr.
-- **Contact:** https://www.linkedin.com/in/zeeshanahmad001 · https://github.com/Zeeshanahmadkhanlodhi
-- **CV:** ZeeshanResume.pdf in this repo.
+- **Live site:** https://zeeshanahmadkhanlodhi.github.io/portfolio/ (GitHub Pages, from the repository root)
+- **CV:** [cv.pdf](cv.pdf) (text layer). `ZeeshanResume.pdf` remains in the repo for old links and is not linked from the page.
+- **Contact:** zeeshanahmad.developer@gmail.com · [LinkedIn](https://www.linkedin.com/in/zeeshanahmad001/) · [GitHub](https://github.com/Zeeshanahmadkhanlodhi)
 
-The site is a single static page (`index.html` + `styles.css` + `app.js`, no build step, no external assets) with two interactive tools that run entirely in the browser: a project estimator and a RAG explainer demo.
+The site is static HTML, CSS and one script (`index.html`, `assets/css/site.css`, `assets/js/site.js`). There is no build step. Paths are relative so the site works under `/portfolio/`. `.nojekyll` is kept so Pages serves the files as they are.
+
+`resume.html` is a short page that links to `cv.pdf`.
+
+The previous site is tagged and branched as `legacy-2025`.
