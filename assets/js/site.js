@@ -14,7 +14,12 @@
     document.documentElement.style.setProperty("--fit", String(f));
   }
   setFit();
-  window.addEventListener("resize", function () { setFit(); paintAll(); });
+  window.addEventListener("resize", function () {
+    rsKey = null;
+    ivKey = null;
+    setFit();
+    paintAll();
+  });
 
   /* ---------- hero slider ---------- */
   var hero = document.getElementById("top");
@@ -31,7 +36,10 @@
   var heroK = 5;
 
   function heroPos(k) {
-    if (mobile()) return 72 + k * (676 - 72) / 5;
+    if (mobile()) {
+      var end = window.matchMedia("(max-width: 430px)").matches ? 900 : 676;
+      return 72 + k * (end - 72) / 5;
+    }
     return 48 + k * (920 - 48) / 5;
   }
   function paintHero(k, snap) {
@@ -86,11 +94,19 @@
     var left = Math.max(gapL, Math.min(Math.max(gapL, gapR), prefer));
     sideL.style.left = Math.round(left) + "px";
     var name = hero.querySelector(".name").getBoundingClientRect();
-    if (name.right > stage.right - 96) {
-      sideR.style.whiteSpace = "normal";
-      sideR.style.width = "72px";
+    if (name.right > stage.right - 120) {
+      sideR.style.whiteSpace = "nowrap";
+      sideR.style.width = "auto";
       sideR.style.right = "8px";
-      sideR.style.top = Math.round(name.bottom - stage.top + 8) + "px";
+      var role = hero.querySelector(".role").getBoundingClientRect();
+      var labelH = sideR.offsetHeight || 16;
+      var gutter = stage.right - role.right;
+      var top = role.top;
+      if (gutter < sideR.offsetWidth + 8) {
+        top = name.bottom + labelH + 4 <= role.top ? name.bottom + 4 : role.bottom + 8;
+      }
+      if (top < name.bottom + 2) top = name.bottom + 4;
+      sideR.style.top = Math.round(top - stage.top) + "px";
     }
   }
   function stepHero(e) {
@@ -160,6 +176,27 @@
     if (total <= 0) return 1;
     return clamp(-rect.top / total, 0, 1);
   }
+  /* Keyboard steps own their index. Scroll progress is only a hint, and a
+     whole pixel can land just short of a step (0.24975), so the derived
+     month uses a small tolerance and never overwrites a key the handler set. */
+  var rsKey = null;
+  var ivKey = null;
+  function monthFromProgress(p) {
+    if (p >= 0.98) return 4;
+    return Math.min(3, Math.floor(clamp(p, 0, 1) * 4 + 0.01));
+  }
+  function ivStepFromProgress(p) {
+    if (p >= 0.98) return 2;
+    return Math.min(1, Math.floor(Math.sqrt(clamp(p, 0, 1)) * 2 + 0.01));
+  }
+  function currentRsMonth() {
+    if (rsKey !== null) return rsKey;
+    return monthFromProgress(mobile() ? scrubProgress(rs) : scrubProgress(rsScrub));
+  }
+  function currentIvStep() {
+    if (ivKey !== null) return ivKey;
+    return ivStepFromProgress(ivoteP);
+  }
   function scrollToProgress(el, p) {
     var total = el.offsetHeight - window.innerHeight;
     var top = el.getBoundingClientRect().top + window.scrollY;
@@ -203,14 +240,19 @@
     rs.style.minHeight = "";
     rs.querySelectorAll(".tk[data-p]").forEach(function (tk) { tk.style.top = ""; });
   }
-  function paintRs(p) {
+  function paintRs(p, step) {
     var mob = mobile();
     var A = mob ? 248 : 48;
     var B = mob ? layoutRsMobile() : 1184;
     if (!mob) clearRsMobileLayout();
-    var landed = p >= 0.98;
-    var x = (rsMode === "after") ? B : (rsMode === "before") ? A : lerp(A, B, Math.sqrt(clamp(p, 0, 1)));
-    if (rsMode === "after" || rsMode === "before") landed = rsMode === "after";
+    var month = (typeof step === "number") ? step : monthFromProgress(p);
+    if (rsMode === "before") month = 0;
+    if (rsMode === "after") month = 4;
+    var landed = month >= 4;
+    var visual = (typeof step === "number") ? step / 4 : p;
+    if (rsMode === "before") visual = 0;
+    if (rsMode === "after") visual = 1;
+    var x = (rsMode === "after") ? B : (rsMode === "before") ? A : lerp(A, B, Math.sqrt(clamp(visual, 0, 1)));
     rs.style.setProperty(mob ? "--y" : "--x", x + "px");
     rs.classList.toggle("is-landed", landed);
     rs.querySelectorAll(".ln").forEach(function (n) {
@@ -223,14 +265,13 @@
       var passed = mob ? (pos.y + 10 < x) : (pos.x + 40 < x);
       n.classList.toggle("spent", passed);
     });
-    var month = landed ? 4 : Math.min(3, Math.floor(clamp(p, 0, 0.999) * 4));
     var label = landed ? "Jun 2025 · launched" : "Month " + month;
     document.getElementById("rs-date").textContent = label;
     var handle = document.getElementById("rs-handle");
     handle.setAttribute("aria-valuenow", String(month));
     handle.setAttribute("aria-valuetext", landed ? "June 2025: launched" : ("Month " + month + " of 4: building"));
     rs.querySelectorAll(".tk[data-p]").forEach(function (tk) {
-      tk.classList.toggle("on", +tk.getAttribute("data-p") <= p + 0.02 || landed);
+      tk.classList.toggle("on", +tk.getAttribute("data-p") <= visual + 0.02 || landed);
     });
     var gap = document.getElementById("rs-gap");
     if (gap) gap.classList.toggle("is-hidden", x < (mob ? 500 : 400));
@@ -242,10 +283,13 @@
     { label: "Shipped", text: "Shipped: 5,000+ registered users in the first 3 months" }
   ];
 
-  function paintIvote(p, snap) {
+  function paintIvote(p, snap, step) {
     ivoteP = clamp(p, 0, 1);
     var mob = mobile();
-    var landed = ivoteP >= 0.98;
+    var idx = (typeof step === "number") ? step : ivStepFromProgress(ivoteP);
+    if (ivMode === "after") idx = 2;
+    if (ivMode === "before") idx = 0;
+    var landed = idx >= 2;
     if (ivMode === "after") { landed = true; }
     if (ivMode === "before") { landed = false; ivoteP = 0; }
     var x;
@@ -265,7 +309,7 @@
         { file: "debates", alt: "iVote Android issue debate screen from the Google Play listing. The screen uses demo data.", cap: "Issue debates · store screenshot" },
         { file: "elections", alt: "iVote Android elections screen from the Google Play listing. The screen uses demo data.", cap: "Elections · store screenshot, demo data" }
       ];
-      var frame = landed ? frames[3] : (ivoteP >= 0.25 ? frames[1] : null);
+      var frame = idx >= 2 ? frames[3] : idx >= 1 ? frames[1] : null;
       var pic = document.getElementById("iv-shot");
       var avif = document.getElementById("iv-avif");
       var cap = document.getElementById("iv-cap");
@@ -290,9 +334,6 @@
       });
     }
     iv.classList.toggle("is-landed", landed || ivoteP >= 0.98);
-    var idx = ivoteP >= 0.98 ? 2 : ivoteP >= 0.25 ? 1 : 0;
-    if (ivMode === "after") idx = 2;
-    if (ivMode === "before") idx = 0;
     var handle = document.getElementById("iv-handle");
     var date = document.getElementById("iv-date");
     if (date) date.textContent = landed ? "Jul 2023 · shipped" : IV_COPY[idx].label;
@@ -313,14 +354,16 @@
   function paintAll() {
     paintHero(heroK, false);
     if (reduce || rsMode !== "scroll") paintRs(rsMode === "before" ? 0 : 1);
+    else if (rsKey !== null) paintRs(rsKey / 4, rsKey);
     else paintRs(mobile() ? scrubProgress(rs) : scrubProgress(rsScrub));
     if (reduce || ivMode !== "scroll") paintIvote(ivMode === "before" ? 0 : 1, false);
-    else if (mobile()) paintIvote(ivoteP, false);
+    else if (mobile()) paintIvote(ivoteP, false, ivKey === null ? undefined : ivKey);
+    else if (ivKey !== null) paintIvote([0, 0.25, 1][ivKey], false, ivKey);
     else paintIvote(scrubProgress(ivScrub), false);
   }
 
   document.getElementById("rs-handle").addEventListener("keydown", function (e) {
-    var cur = +e.currentTarget.getAttribute("aria-valuenow");
+    var cur = currentRsMonth();
     var next = cur;
     if (e.key === "ArrowRight" || e.key === "ArrowUp") next = Math.min(4, cur + 1);
     else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = Math.max(0, cur - 1);
@@ -328,16 +371,17 @@
     else if (e.key === "End") next = 4;
     else return;
     e.preventDefault();
-    var p = next / 4;
+    rsKey = next;
+    rsNear = false;
     rsMode = "scroll";
-    if (mobile() || reduce) paintRs(p);
-    else scrollToProgress(rsScrub, p);
+    paintRs(next / 4, rsKey);
+    if (!(mobile() || reduce)) scrollToProgress(rsScrub, next / 4);
   });
 
   var ivHandle = document.getElementById("iv-handle");
   var grab = document.getElementById("iv-grab");
   function ivKeys(e) {
-    var cur = +e.currentTarget.getAttribute("aria-valuenow");
+    var cur = currentIvStep();
     var next = cur;
     if (e.key === "ArrowRight" || e.key === "ArrowUp") next = Math.min(2, cur + 1);
     else if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = Math.max(0, cur - 1);
@@ -345,11 +389,13 @@
     else if (e.key === "End") next = 2;
     else return;
     e.preventDefault();
+    ivKey = next;
+    ivNear = false;
+    ivMode = "scroll";
     var visual = [0, 0.5, 1][next];
-    var p = visual * visual;
     dismissHint();
-    if (mobile() || reduce) { ivMode = "scroll"; paintIvote(p, true); }
-    else scrollToProgress(ivScrub, p);
+    paintIvote(visual * visual, true, ivKey);
+    if (!(mobile() || reduce)) scrollToProgress(ivScrub, visual * visual);
   }
   if (ivHandle) ivHandle.addEventListener("keydown", ivKeys);
   if (grab) {
@@ -378,8 +424,8 @@
         btn.setAttribute("aria-pressed", "true");
         var mode = btn.getAttribute("data-ba");
         if (which === "hero") paintHero(mode === "before" ? 0 : 5, false);
-        if (which === "rs") { rsMode = mode; paintRs(mode === "before" ? 0 : 1); }
-        if (which === "iv") { ivMode = mode; paintIvote(mode === "before" ? 0 : 1, false); }
+        if (which === "rs") { rsKey = null; rsMode = mode; paintRs(mode === "before" ? 0 : 1); }
+        if (which === "iv") { ivKey = null; ivMode = mode; paintIvote(mode === "before" ? 0 : 1, false); }
       });
     });
   }
@@ -391,14 +437,39 @@
     ivMode = "after";
   }
 
+  function releaseScrubKeys() { rsKey = null; ivKey = null; }
+  window.addEventListener("wheel", releaseScrubKeys, { passive: true, capture: true });
+  window.addEventListener("touchmove", releaseScrubKeys, { passive: true, capture: true });
+
   var ticking = false;
+  var rsNear = false;
+  var ivNear = false;
   function onScroll() {
     if (ticking || reduce) return;
     ticking = true;
     requestAnimationFrame(function () {
       ticking = false;
-      if (rsMode === "scroll") paintRs(mobile() ? scrubProgress(rs) : scrubProgress(document.getElementById("work")));
-      if (ivMode === "scroll" && !mobile()) paintIvote(scrubProgress(ivScrub), false);
+      if (rsMode === "scroll") {
+        var rsActual = mobile() ? scrubProgress(rs) : scrubProgress(document.getElementById("work"));
+        if (rsKey !== null) {
+          var rsDist = Math.abs(rsActual - rsKey / 4);
+          if (rsDist <= 0.02) rsNear = true;
+          else if (rsNear && rsDist > 0.03) { rsKey = null; rsNear = false; }
+        } else rsNear = false;
+        if (rsKey !== null) paintRs(rsKey / 4, rsKey);
+        else paintRs(rsActual);
+      }
+      if (ivMode === "scroll" && !mobile()) {
+        var ivActual = scrubProgress(ivScrub);
+        if (ivKey !== null) {
+          var ivTarget = [0, 0.25, 1][ivKey];
+          var ivDist = Math.abs(ivActual - ivTarget);
+          if (ivDist <= 0.02) ivNear = true;
+          else if (ivNear && ivDist > 0.03) { ivKey = null; ivNear = false; }
+        } else ivNear = false;
+        if (ivKey !== null) paintIvote([0, 0.25, 1][ivKey], false, ivKey);
+        else paintIvote(ivActual, false);
+      }
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
