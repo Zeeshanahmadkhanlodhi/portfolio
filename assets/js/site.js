@@ -42,7 +42,7 @@
     }
     return 48 + k * (920 - 48) / 5;
   }
-  function paintHero(k, snap) {
+  function paintHero(k, snap, skipSides) {
     heroK = clamp(k, 0, 5);
     hero.classList.toggle("is-snap", !!snap && !reduce);
     var pos = heroPos(heroK) + "px";
@@ -62,7 +62,7 @@
       tk.classList.toggle("on", i <= heroK);
       tk.classList.toggle("cur", i === heroK);
     });
-    placeHeroSides();
+    if (!skipSides) placeHeroSides();
   }
   function placeHeroSides() {
     var sideL = hero.querySelector(".side.l");
@@ -290,11 +290,12 @@
     var pre = document.getElementById("rs-pre");
     var out = document.getElementById("rs-out");
     var future = rs.querySelector(".future");
-    pre.style.top = "";
-    out.style.top = "";
-    future.style.top = "";
+    if (pre) pre.style.top = "";
+    if (out) out.style.top = "";
+    if (future) future.style.top = "";
     rs.style.minHeight = "";
     rs.querySelectorAll(".tk[data-p]").forEach(function (tk) { tk.style.top = ""; });
+    if (!notes || !pre || !out) return 1340;
     var notesBottom = notes.offsetTop + notes.offsetHeight;
     var preTop = Math.max(1072, notesBottom + 36);
     pre.style.top = preTop + "px";
@@ -302,8 +303,12 @@
     var blockBottom = preTop + Math.max(pre.offsetHeight, out.offsetHeight);
     var end = Math.max(1340, blockBottom + 28);
     var futureTop = Math.max(1420, end + 72);
-    future.style.top = futureTop + "px";
-    rs.style.minHeight = Math.max(1680, futureTop + future.offsetHeight + 80) + "px";
+    if (future) {
+      future.style.top = futureTop + "px";
+      rs.style.minHeight = Math.max(1680, futureTop + future.offsetHeight + 80) + "px";
+    } else {
+      rs.style.minHeight = Math.max(1680, end + 80) + "px";
+    }
     if (end > 1340) {
       rs.querySelectorAll(".tk[data-p]").forEach(function (tk) {
         var at = 248 + (end - 248) * Math.sqrt(+tk.getAttribute("data-p"));
@@ -364,6 +369,11 @@
     { label: "Jul 2023", text: "July 2023: Android 1.0.9 on Google Play" },
     { label: "Shipped", text: "Shipped: 5,000+ registered users in the first 3 months" }
   ];
+  var IV_MOBILE_CAP = [
+    "",
+    "<div class=\"lab\">Sign-in</div><p class=\"cap\">Android 1.0.9, July 2023.</p>",
+    "<div class=\"lab\">Store listing</div><q>Voter app: Easy voting, info, reporting.</q><p class=\"cap\">“iVote Official” description on Google Play.</p>"
+  ];
 
   function paintIvote(p, snap, step) {
     ivoteP = clamp(p, 0, 1);
@@ -385,23 +395,14 @@
       iv.style.setProperty("--x", x + "px");
       var notes = document.getElementById("iv-notes");
       if (notes) notes.style.width = Math.max(0, R - x - 28) + "px";
-      var frames = [
-        null,
-        { file: "signin", alt: "iVote Android sign-in screen from the Google Play listing. The screen uses demo data.", cap: "Sign-in · Android 1.0.9, July 2023" },
-        { file: "debates", alt: "iVote Android issue debate screen from the Google Play listing. The screen uses demo data.", cap: "Issue debates · store screenshot" },
-        { file: "elections", alt: "iVote Android elections screen from the Google Play listing. The screen uses demo data.", cap: "Elections · store screenshot, demo data" }
-      ];
-      var frame = idx >= 2 ? frames[3] : idx >= 1 ? frames[1] : null;
-      var pic = document.getElementById("iv-shot");
-      var avif = document.getElementById("iv-avif");
-      var cap = document.getElementById("iv-cap");
-      var holder = document.getElementById("iv-picture");
-      if (holder) holder.hidden = !frame;
-      if (frame && pic) {
-        pic.src = "assets/img/ivote/" + frame.file + ".webp";
-        pic.alt = frame.alt;
-        if (avif) avif.srcset = "assets/img/ivote/" + frame.file + ".avif";
-        if (cap) cap.textContent = frame.cap;
+      var shipCap = document.getElementById("iv-shipcap");
+      if (shipCap) {
+        if (idx >= 1 && !landed && IV_MOBILE_CAP[idx]) {
+          shipCap.innerHTML = IV_MOBILE_CAP[idx];
+          shipCap.hidden = false;
+        } else {
+          shipCap.hidden = true;
+        }
       }
     } else {
       var L2 = 48, R2 = 1392;
@@ -485,9 +486,6 @@
     grab.addEventListener("pointerdown", function (e) { pointerDown(e, "ivote"); });
     grab.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
-  var ivShot = document.getElementById("iv-shot");
-  if (ivShot) ivShot.addEventListener("dragstart", function (e) { e.preventDefault(); });
-
   function dismissHint() {
     var hint = document.getElementById("iv-hint");
     if (!hint) return;
@@ -555,7 +553,32 @@
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  paintAll();
+
+  function markBooted() {
+    document.documentElement.classList.add("is-booted");
+    if (!reduce) document.documentElement.classList.add("motion-ready");
+  }
+
+  function finishBoot() {
+    paintHero(heroK, false, true);
+    setTimeout(function () {
+      if (reduce || rsMode !== "scroll") paintRs(rsMode === "before" ? 0 : 1);
+      else if (rsKey !== null) paintRs(rsKey / 4, rsKey);
+      else paintRs(mobile() ? scrubProgress(rs) : scrubProgress(rsScrub));
+      setTimeout(function () {
+        if (reduce || ivMode !== "scroll") paintIvote(ivMode === "before" ? 0 : 1, false);
+        else if (mobile()) paintIvote(ivoteP, false, ivKey === null ? undefined : ivKey);
+        else if (ivKey !== null) paintIvote([0, 0.25, 1][ivKey], false, ivKey);
+        else paintIvote(scrubProgress(ivScrub), false);
+        setTimeout(function () {
+          paintHero(heroK, false);
+          markBooted();
+        }, 0);
+      }, 0);
+    }, 0);
+  }
+
+  setTimeout(finishBoot, 0);
 
   /* ---------- menu ---------- */
   var menuBtn = document.getElementById("menu-btn");
