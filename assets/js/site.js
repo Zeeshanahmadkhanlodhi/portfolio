@@ -554,23 +554,28 @@
     if (!reduce) document.documentElement.classList.add("motion-ready");
   }
 
+  function yieldMain(fn) {
+    if (typeof requestIdleCallback === "function") requestIdleCallback(fn, { timeout: 120 });
+    else setTimeout(fn, 0);
+  }
+
   function finishBoot() {
     paintHero(heroK, false, true);
-    setTimeout(function () {
+    yieldMain(function () {
       if (reduce || rsMode !== "scroll") paintRs(rsMode === "before" ? 0 : 1);
       else if (rsKey !== null) paintRs(rsKey / 4, rsKey);
       else paintRs(mobile() ? scrubProgress(rs) : scrubProgress(rsScrub));
-      setTimeout(function () {
+      yieldMain(function () {
         if (reduce || ivMode !== "scroll") paintIvote(ivMode === "before" ? 0 : 1, false);
         else if (mobile()) paintIvote(ivoteP, false, ivKey === null ? undefined : ivKey);
         else if (ivKey !== null) paintIvote([0, 0.25, 1][ivKey], false, ivKey);
         else paintIvote(scrubProgress(ivScrub), false);
-        setTimeout(function () {
+        yieldMain(function () {
           paintHero(heroK, false);
           markBooted();
-        }, 0);
-      }, 0);
-    }, 0);
+        });
+      });
+    });
   }
 
   setTimeout(finishBoot, 0);
