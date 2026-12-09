@@ -20,6 +20,8 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/schibsted-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/fonts-deferred.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="assets/css/fonts-deferred.css"></noscript>
@@ -202,7 +204,7 @@
 
   <div class="gap is-hidden" id="rs-gap">Screens available on request.</div>
 
-  <div class="future">
+  <div class="future" aria-label="RecruitSy follow-up">
     <h3>Still in progress <span class="dsk">→</span><span class="mob">↓</span></h3>
     <div class="ln">— do differently: write the "not doing" list down; share it with the whole team<i class="src">Site</i></div>
   </div>
@@ -294,8 +296,9 @@
         <p>Enabled secure community voting</p>
         <p>It empowers community participation in elections and issue debates.</p>
       </div>
-      <div class="sst">
-        <div class="txt"><div class="lab">Elections</div><p class="cap">As published on Google Play. Demo data in the UI.</p></div>
+      <div class="shipped-cap">
+        <div class="lab">Elections</div>
+        <p class="cap">As published on Google Play. Demo data in the UI.</p>
       </div>
     </article>
     <article class="iv-col" data-i="1" data-right="708" style="left:342px">
@@ -304,8 +307,9 @@
         <p>Shipped on Google Play.</p>
         <p>Responsible for hosting, domains, and deployment issue resolution.</p>
       </div>
-      <div class="sst">
-        <div class="txt"><div class="lab">Sign-in</div><p class="cap">Android 1.0.9, July 2023.</p></div>
+      <div class="shipped-cap">
+        <div class="lab">Sign-in</div>
+        <p class="cap">Android 1.0.9, July 2023.</p>
       </div>
     </article>
     <article class="iv-col" data-i="2" data-right="1050" style="left:684px">
@@ -313,15 +317,17 @@
         <p>Google Play, July 2023.</p>
         <p>Elections and issue debates in one app.</p>
       </div>
-      <div class="sst">
-        <div class="txt"><div class="lab">Store listing</div><q>Voter app: Easy voting, info, reporting.</q><p class="cap">“iVote Official” description on Google Play.</p></div>
+      <div class="shipped-cap">
+        <div class="lab">Store listing</div>
+        <q>Voter app: Easy voting, info, reporting.</q>
+        <p class="cap">“iVote Official” description on Google Play.</p>
       </div>
     </article>
     <article class="iv-col is-outcome" data-i="3" data-right="1392" style="left:1026px">
       <div class="pst"><span class="st">Outcome · first 3 months</span>
         <div class="wait">The outcome lands<br>when the front arrives</div>
       </div>
-      <div class="sst out">
+      <div class="shipped-cap out">
         <div class="lab">First 3 months</div>
         <div class="outnum d">5,000+<i aria-hidden="true"></i></div>
         <div class="what">registered users <i class="src">CV</i></div>
@@ -339,6 +345,7 @@
       </div>
     </div>
     <div class="shipwrap">
+      <div class="iv-shipcap" id="iv-shipcap" hidden></div>
       <div class="iv-out">
         <div class="lab">First 3 months</div>
         <div class="outnum d">5,000+<i aria-hidden="true"></i></div>

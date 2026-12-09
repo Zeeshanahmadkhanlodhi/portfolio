@@ -364,6 +364,11 @@
     { label: "Jul 2023", text: "July 2023: Android 1.0.9 on Google Play" },
     { label: "Shipped", text: "Shipped: 5,000+ registered users in the first 3 months" }
   ];
+  var IV_MOBILE_CAP = [
+    "",
+    "<div class=\"lab\">Sign-in</div><p class=\"cap\">Android 1.0.9, July 2023.</p>",
+    "<div class=\"lab\">Store listing</div><q>Voter app: Easy voting, info, reporting.</q><p class=\"cap\">“iVote Official” description on Google Play.</p>"
+  ];
 
   function paintIvote(p, snap, step) {
     ivoteP = clamp(p, 0, 1);
@@ -385,6 +390,15 @@
       iv.style.setProperty("--x", x + "px");
       var notes = document.getElementById("iv-notes");
       if (notes) notes.style.width = Math.max(0, R - x - 28) + "px";
+      var shipCap = document.getElementById("iv-shipcap");
+      if (shipCap) {
+        if (idx >= 1 && !landed && IV_MOBILE_CAP[idx]) {
+          shipCap.innerHTML = IV_MOBILE_CAP[idx];
+          shipCap.hidden = false;
+        } else {
+          shipCap.hidden = true;
+        }
+      }
     } else {
       var L2 = 48, R2 = 1392;
       if (ivMode === "after") x = R2;
