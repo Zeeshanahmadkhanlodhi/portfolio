@@ -71,7 +71,7 @@
     <div class="frame">
       <picture>
         <source srcset="assets/img/ieee.avif" type="image/avif">
-        <img src="assets/img/ieee.webp" width="472" height="133" alt="IEEE Xplore record: Variational Quantum Neural Network for Modeling and Solving Heat and Mass Transfer Problems Occurring in Electric Contact Phenomena. Authors Merey M. Sarsengeldin, Zeeshan Ahmad and Ulaş Bağcı.">
+        <img src="assets/img/ieee.webp" width="472" height="133" alt="IEEE Xplore record: Variational Quantum Neural Network for Modeling and Solving Heat and Mass Transfer Problems Occurring in Electric Contact Phenomena. Authors Merey M. Sarsengeldin, Zeeshan Ahmad and Ulaş Bağcı." fetchpriority="high" decoding="async">
       </picture>
       <figcaption><span>IEEE Xplore · Oct 2024</span><span class="dsk">Capt. 7 Dec 2026</span></figcaption>
     </div>
@@ -200,10 +200,10 @@
 
   <div class="gap is-hidden" id="rs-gap">Screens available on request.</div>
 
-  <aside class="future">
+  <div class="future">
     <h3>Still in progress <span class="dsk">→</span><span class="mob">↓</span></h3>
     <div class="ln">— do differently: write the "not doing" list down; share it with the whole team<i class="src">Site</i></div>
-  </aside>
+  </div>
 
   <div class="ba" id="rs-ba" hidden>
     <span class="m">Reduced motion</span>
@@ -293,11 +293,7 @@
         <p>It empowers community participation in elections and issue debates.</p>
       </div>
       <div class="sst">
-        <picture class="shot">
-          <source srcset="assets/img/ivote/elections.avif" type="image/avif">
-          <img src="assets/img/ivote/elections.webp" width="480" height="1020" alt="iVote Android elections screen from the Play listing. Demo names and vote counts." loading="lazy" decoding="async">
-        </picture>
-        <div class="txt"><div class="lab">Elections</div><p class="cap">Store screenshot, as published. Demo data in the UI.</p></div>
+        <div class="txt"><div class="lab">Elections</div><p class="cap">As published on Google Play. Demo data in the UI.</p></div>
       </div>
     </article>
     <article class="iv-col" data-i="1" data-right="708" style="left:342px">
@@ -307,10 +303,6 @@
         <p>Responsible for hosting, domains, and deployment issue resolution.</p>
       </div>
       <div class="sst">
-        <picture class="shot">
-          <source srcset="assets/img/ivote/signin.avif" type="image/avif">
-          <img src="assets/img/ivote/signin.webp" width="480" height="1020" alt="iVote Android sign-in screen from the Play listing." loading="lazy" decoding="async">
-        </picture>
         <div class="txt"><div class="lab">Sign-in</div><p class="cap">Android 1.0.9, July 2023.</p></div>
       </div>
     </article>
@@ -320,10 +312,6 @@
         <p>Elections and issue debates in one app.</p>
       </div>
       <div class="sst">
-        <picture class="shot">
-          <source srcset="assets/img/ivote/debates.avif" type="image/avif">
-          <img src="assets/img/ivote/debates.webp" width="480" height="1020" alt="iVote Android issue debate screen from the Play listing. Demo comments." loading="lazy" decoding="async">
-        </picture>
         <div class="txt"><div class="lab">Store listing</div><q>Voter app: Easy voting, info, reporting.</q><p class="cap">“iVote Official” description on Google Play.</p></div>
       </div>
     </article>
@@ -349,11 +337,6 @@
       </div>
     </div>
     <div class="shipwrap">
-      <picture class="shot" id="iv-picture" hidden draggable="false">
-        <source id="iv-avif" srcset="assets/img/ivote/signin.avif" type="image/avif">
-        <img id="iv-shot" draggable="false" src="assets/img/ivote/signin.webp" width="480" height="1020" alt="iVote Android screen. The picture appears as the front moves past the brief.">
-      </picture>
-      <p class="cap" id="iv-cap"></p>
       <div class="iv-out">
         <div class="lab">First 3 months</div>
         <div class="outnum d">5,000+<i aria-hidden="true"></i></div>
@@ -396,11 +379,6 @@
     <dt>Built with</dt><dd>Flutter / Dart. Android on Google Play. July 2023. <i class="src">Repo</i> <i class="src">Play Store</i></dd>
     <dt>Store line</dt><dd>“Voter app: Easy voting, info, reporting.”</dd>
   </dl>
-  <div class="strip" role="region" tabindex="0" aria-label="iVote store screenshots">
-    <picture class="shot"><source srcset="assets/img/ivote/elections.avif" type="image/avif"><img src="assets/img/ivote/elections.webp" width="480" height="1020" alt="iVote elections screen, demo data." loading="lazy" decoding="async"></picture>
-    <picture class="shot"><source srcset="assets/img/ivote/signin.avif" type="image/avif"><img src="assets/img/ivote/signin.webp" width="480" height="1020" alt="iVote sign-in screen." loading="lazy" decoding="async"></picture>
-    <picture class="shot"><source srcset="assets/img/ivote/debates.avif" type="image/avif"><img src="assets/img/ivote/debates.webp" width="480" height="1020" alt="iVote issue debate screen, demo data." loading="lazy" decoding="async"></picture>
-  </div>
   <p class="fine">Android app on Google Play, July 2023.</p>
 </section>
 
@@ -742,6 +720,6 @@
   <a href="#contact">05 Contact</a>
   <a href="cv.pdf" download="ZeeshanAhmad-CV.pdf">Download CV</a>
 </div>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

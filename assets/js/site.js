@@ -385,24 +385,6 @@
       iv.style.setProperty("--x", x + "px");
       var notes = document.getElementById("iv-notes");
       if (notes) notes.style.width = Math.max(0, R - x - 28) + "px";
-      var frames = [
-        null,
-        { file: "signin", alt: "iVote Android sign-in screen from the Google Play listing. The screen uses demo data.", cap: "Sign-in · Android 1.0.9, July 2023" },
-        { file: "debates", alt: "iVote Android issue debate screen from the Google Play listing. The screen uses demo data.", cap: "Issue debates · store screenshot" },
-        { file: "elections", alt: "iVote Android elections screen from the Google Play listing. The screen uses demo data.", cap: "Elections · store screenshot, demo data" }
-      ];
-      var frame = idx >= 2 ? frames[3] : idx >= 1 ? frames[1] : null;
-      var pic = document.getElementById("iv-shot");
-      var avif = document.getElementById("iv-avif");
-      var cap = document.getElementById("iv-cap");
-      var holder = document.getElementById("iv-picture");
-      if (holder) holder.hidden = !frame;
-      if (frame && pic) {
-        pic.src = "assets/img/ivote/" + frame.file + ".webp";
-        pic.alt = frame.alt;
-        if (avif) avif.srcset = "assets/img/ivote/" + frame.file + ".avif";
-        if (cap) cap.textContent = frame.cap;
-      }
     } else {
       var L2 = 48, R2 = 1392;
       if (ivMode === "after") x = R2;
@@ -485,9 +467,6 @@
     grab.addEventListener("pointerdown", function (e) { pointerDown(e, "ivote"); });
     grab.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
-  var ivShot = document.getElementById("iv-shot");
-  if (ivShot) ivShot.addEventListener("dragstart", function (e) { e.preventDefault(); });
-
   function dismissHint() {
     var hint = document.getElementById("iv-hint");
     if (!hint) return;

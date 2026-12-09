@@ -247,9 +247,7 @@ html:not(.js) .rs-out{visibility:hidden}
 .pst p{font-family:var(--f-m);font-size:13px;line-height:22px;color:var(--pencil);margin:0 0 8px;padding-left:18px;text-indent:-18px}
 .pst p:before{content:"— "}
 .st{display:block;font-family:var(--f-m);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
-.sst{display:flex;align-items:flex-end;gap:14px;border-top:1.5px solid var(--ink);padding-top:16px;background:var(--shipped)}
-.shot{display:block;align-self:flex-end;border:1.5px solid var(--ink);border-radius:26px;overflow:hidden;background:#fff;width:148px;flex:none;height:auto}
-.shot img{display:block;width:100%;height:auto;max-height:none}
+.sst{display:flex;align-items:flex-end;gap:14px;border-top:1.5px solid var(--ink);padding-top:16px;background:var(--shipped);min-height:120px}
 .sst .txt{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4px;min-width:0}
 .lab{font-family:var(--f-m);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
 .cap{font-family:var(--f-m);font-size:11px;line-height:1.45;color:var(--ink-3);margin-top:8px}
@@ -448,15 +446,11 @@ footer a{color:inherit}
   .iv-head h2{font-size:88px}
   .lede{font-size:16px;max-width:34ch}
   .meta{display:none}
-  .iv-win{display:block;position:relative;height:430px;margin-top:18px;touch-action:pan-y}
+  .iv-win{display:block;position:relative;height:300px;margin-top:18px;touch-action:pan-y}
   .iv-win .ruled{display:block;position:absolute;inset:0;height:auto;top:0}
   .shipwrap{position:absolute;left:0;top:0;bottom:0;overflow:hidden;background:#fff;z-index:1;width:var(--x)}
-  .shipwrap .shot{position:absolute;left:20px;top:18px;width:168px}
-  .shipwrap .cap{position:absolute;left:20px;bottom:8px;top:auto;width:180px;margin:0;background:#fff;padding:2px 4px}
   .iv-out{position:absolute;left:20px;right:20px;top:16px;display:none}
   .iv-stage.is-landed .iv-out{display:block}
-  .iv-stage.is-landed .shipwrap .shot{top:148px;width:108px}
-  .iv-stage.is-landed .shipwrap .cap{top:160px;bottom:auto;left:140px;width:calc(100% - 156px);background:transparent;padding:0}
   .pnotes{position:absolute;right:16px;top:12px;z-index:0;width:calc(100% - var(--x) - 36px);overflow:hidden}
   .pnotes .pst{border:0;padding:0;position:static}
   .pnotes .pst p{font-size:12.5px;line-height:22px}
@@ -472,8 +466,6 @@ footer a{color:inherit}
   .iv-below{display:block;padding:8px 20px 36px;border-top:1.5px solid var(--ink);max-width:100%;overflow:hidden}
   .iv-below dt{font-family:var(--f-m);font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
   .iv-below dd{margin:3px 0 0;font-size:15px}
-  .strip{display:flex;gap:12px;overflow-x:auto;width:100%;min-width:0;max-width:100%;padding:0 0 8px}
-  .strip .shot{width:140px;flex:none}
   .grab{left:clamp(22px, var(--x), calc(100% - 22px))}
   .band h2{font-size:40px}
   .contact h2{font-size:56px}
