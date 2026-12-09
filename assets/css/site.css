@@ -208,10 +208,10 @@ html.motion-ready [data-at]{transition:opacity .18s var(--ease-land),transform .
 .rs-out .num{font-size:196px}
 .rs-out .vs{font-size:34px}
 html.motion-ready .rs-pre,html.motion-ready .rs-out{transition:opacity .18s var(--ease-land),transform .18s var(--ease-land)}
-html.js .rs-stage:not(.is-landed) .rs-out{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
-html.js .rs-stage.is-landed .rs-pre{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
-html.js .rs-stage.is-landed .rs-out{visibility:visible}
-html.js .rs-stage:not(.is-landed) .rs-pre{visibility:visible}
+html.js .rs-stage:not(.is-landed) .rs-out{display:none}
+html.js .rs-stage.is-landed .rs-pre{display:none}
+html.motion-ready .rs-stage:not(.is-landed) .rs-out{opacity:0;transform:translateY(12px)}
+html.motion-ready .rs-stage.is-landed .rs-pre{opacity:0;transform:translateY(12px)}
 html:not(.motion-ready) .rs-pre,html:not(.motion-ready) .rs-out{transform:none}
 html:not(.js) .rs-stage{--x:48px;--y:248px}
 html:not(.js) .rs-out{visibility:hidden}
