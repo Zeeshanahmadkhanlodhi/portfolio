@@ -290,11 +290,12 @@
     var pre = document.getElementById("rs-pre");
     var out = document.getElementById("rs-out");
     var future = rs.querySelector(".future");
-    pre.style.top = "";
-    out.style.top = "";
-    future.style.top = "";
+    if (pre) pre.style.top = "";
+    if (out) out.style.top = "";
+    if (future) future.style.top = "";
     rs.style.minHeight = "";
     rs.querySelectorAll(".tk[data-p]").forEach(function (tk) { tk.style.top = ""; });
+    if (!notes || !pre || !out) return 1340;
     var notesBottom = notes.offsetTop + notes.offsetHeight;
     var preTop = Math.max(1072, notesBottom + 36);
     pre.style.top = preTop + "px";
@@ -302,8 +303,12 @@
     var blockBottom = preTop + Math.max(pre.offsetHeight, out.offsetHeight);
     var end = Math.max(1340, blockBottom + 28);
     var futureTop = Math.max(1420, end + 72);
-    future.style.top = futureTop + "px";
-    rs.style.minHeight = Math.max(1680, futureTop + future.offsetHeight + 80) + "px";
+    if (future) {
+      future.style.top = futureTop + "px";
+      rs.style.minHeight = Math.max(1680, futureTop + future.offsetHeight + 80) + "px";
+    } else {
+      rs.style.minHeight = Math.max(1680, end + 80) + "px";
+    }
     if (end > 1340) {
       rs.querySelectorAll(".tk[data-p]").forEach(function (tk) {
         var at = 248 + (end - 248) * Math.sqrt(+tk.getAttribute("data-p"));
@@ -554,28 +559,23 @@
     if (!reduce) document.documentElement.classList.add("motion-ready");
   }
 
-  function yieldMain(fn) {
-    if (typeof requestIdleCallback === "function") requestIdleCallback(fn, { timeout: 120 });
-    else setTimeout(fn, 0);
-  }
-
   function finishBoot() {
     paintHero(heroK, false, true);
-    yieldMain(function () {
+    setTimeout(function () {
       if (reduce || rsMode !== "scroll") paintRs(rsMode === "before" ? 0 : 1);
       else if (rsKey !== null) paintRs(rsKey / 4, rsKey);
       else paintRs(mobile() ? scrubProgress(rs) : scrubProgress(rsScrub));
-      yieldMain(function () {
+      setTimeout(function () {
         if (reduce || ivMode !== "scroll") paintIvote(ivMode === "before" ? 0 : 1, false);
         else if (mobile()) paintIvote(ivoteP, false, ivKey === null ? undefined : ivKey);
         else if (ivKey !== null) paintIvote([0, 0.25, 1][ivKey], false, ivKey);
         else paintIvote(scrubProgress(ivScrub), false);
-        yieldMain(function () {
+        setTimeout(function () {
           paintHero(heroK, false);
           markBooted();
-        });
-      });
-    });
+        }, 0);
+      }, 0);
+    }, 0);
   }
 
   setTimeout(finishBoot, 0);
