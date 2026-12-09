@@ -1,17 +1,10 @@
 /* Moving Boundary — static portfolio. Tokens from the round-2 system. */
 
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-stretch:75%;font-display:swap;src:url("../fonts/bricolage-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque Fallback";font-style:normal;font-weight:700;font-stretch:75%;font-display:swap;src:local("Arial Bold"),local("Arial");size-adjust:104%;ascent-override:92%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Schibsted Grotesk Fallback";font-style:normal;font-weight:400;font-display:swap;src:local("Arial");size-adjust:102%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:"Spline Sans Mono Fallback";font-style:normal;font-weight:400;font-display:swap;src:local("Courier New"),local("monospace");size-adjust:96%;ascent-override:88%;descent-override:20%;line-gap-override:0%}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-stretch:75%;font-display:swap;src:url("../fonts/bricolage.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/schibsted-400-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/schibsted-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/schibsted-500-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/schibsted-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/schibsted-600-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url("../fonts/schibsted-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Spline Sans Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/spline-400-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Spline Sans Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/spline-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Spline Sans Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/spline-500-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Spline Sans Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/spline-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --shipped:#fff;
@@ -24,9 +17,9 @@
   --web:#2F5BFF;
   --mobile:#FFC21A;
   --ai:#FF5B14;
-  --f-d:"Bricolage Grotesque",system-ui,sans-serif;
-  --f-t:"Schibsted Grotesk",system-ui,sans-serif;
-  --f-m:"Spline Sans Mono",ui-monospace,monospace;
+  --f-d:"Bricolage Grotesque","Bricolage Grotesque Fallback",system-ui,sans-serif;
+  --f-t:"Schibsted Grotesk","Schibsted Grotesk Fallback",system-ui,sans-serif;
+  --f-m:"Spline Sans Mono","Spline Sans Mono Fallback",ui-monospace,monospace;
   --m:48px;
   --g:24px;
   --spent:#64635D;
@@ -147,8 +140,8 @@ html:not(.js) .hero-stage{--x:920px;--y:676px}
 .tk.tbc{border-style:dashed;background:var(--proto)}
 .tl{position:absolute;top:14px;font-family:var(--f-m);font-size:10px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;line-height:1.45;color:var(--ink-2);width:120px;left:var(--lx,0);text-align:var(--ta,left)}
 .tl b{display:block;font-weight:500;color:var(--ink)}
-.is-future{opacity:0;transform:translateY(24px)}
-[data-at]{transition:opacity .36s var(--ease-land),transform .36s var(--ease-land)}
+.is-future{opacity:0;transform:translateY(12px)}
+html.motion-ready [data-at]{transition:opacity .18s var(--ease-land),transform .18s var(--ease-land)}
 .mob{display:none}
 
 /* roles */
@@ -209,9 +202,9 @@ html:not(.js) .hero-stage{--x:920px;--y:676px}
 .rs-out .lab{justify-content:flex-end}
 .rs-out .num{font-size:196px}
 .rs-out .vs{font-size:34px}
-.rs-pre,.rs-out{transition:opacity .36s var(--ease-land),transform .36s var(--ease-land)}
-html.js .rs-stage:not(.is-landed) .rs-out{opacity:0;transform:translateY(24px);pointer-events:none}
-html.js .rs-stage.is-landed .rs-pre{opacity:0;transform:translateY(24px);pointer-events:none}
+html.motion-ready .rs-pre,html.motion-ready .rs-out{transition:opacity .18s var(--ease-land),transform .18s var(--ease-land)}
+html.js.is-booted .rs-stage:not(.is-landed) .rs-out{opacity:0;transform:translateY(12px);pointer-events:none}
+html.js.is-booted .rs-stage.is-landed .rs-pre{opacity:0;transform:translateY(12px);pointer-events:none}
 html:not(.js) .rs-stage{--x:48px;--y:248px}
 html:not(.js) .rs-out{visibility:hidden}
 .gap{position:absolute;z-index:5;left:var(--m);top:624px;width:330px;border:1px dashed var(--ink-3);padding:12px 14px;font-family:var(--f-m);font-size:12px;line-height:1.55;color:var(--ink-2)}
@@ -354,6 +347,7 @@ footer a{color:inherit}
 .ba button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .reduce *{scroll-behavior:auto !important}
 .reduce [data-at],.reduce .rs-pre,.reduce .rs-out,.reduce .hero-stage.is-snap{transition:none !important}
+html.reduce [data-at]{transform:none}
 
 @media (max-width:1200px){
   .certs li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}

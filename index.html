@@ -21,10 +21,12 @@
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/schibsted-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/fonts-deferred.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="assets/css/fonts-deferred.css"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Zeeshan Ahmad","jobTitle":"Chief Software Engineer","worksFor":{"@type":"Organization","name":"AdventEHR"},"email":"zeeshanahmad.developer@gmail.com","url":"https://zeeshanahmadkhanlodhi.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Newcastle upon Tyne","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/zeeshanahmad001/","https://github.com/Zeeshanahmadkhanlodhi"]}
 </script>
-<script>document.documentElement.classList.add("js");(function(){var f=Math.min(1,innerWidth/1440,innerHeight/900);document.documentElement.style.setProperty("--fit",String(f));})();</script>
+<script>document.documentElement.style.setProperty("--fit",String(Math.min(1,innerWidth/1440,innerHeight/900)));</script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -720,6 +722,7 @@
   <a href="#contact">05 Contact</a>
   <a href="cv.pdf" download="ZeeshanAhmad-CV.pdf">Download CV</a>
 </div>
+<script>document.documentElement.classList.add("js");</script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

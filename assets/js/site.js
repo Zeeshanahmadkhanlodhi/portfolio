@@ -42,7 +42,7 @@
     }
     return 48 + k * (920 - 48) / 5;
   }
-  function paintHero(k, snap) {
+  function paintHero(k, snap, skipSides) {
     heroK = clamp(k, 0, 5);
     hero.classList.toggle("is-snap", !!snap && !reduce);
     var pos = heroPos(heroK) + "px";
@@ -62,7 +62,7 @@
       tk.classList.toggle("on", i <= heroK);
       tk.classList.toggle("cur", i === heroK);
     });
-    placeHeroSides();
+    if (!skipSides) placeHeroSides();
   }
   function placeHeroSides() {
     var sideL = hero.querySelector(".side.l");
@@ -534,7 +534,32 @@
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  paintAll();
+
+  function markBooted() {
+    document.documentElement.classList.add("is-booted");
+    if (!reduce) document.documentElement.classList.add("motion-ready");
+  }
+
+  function finishBoot() {
+    paintHero(heroK, false, true);
+    setTimeout(function () {
+      if (reduce || rsMode !== "scroll") paintRs(rsMode === "before" ? 0 : 1);
+      else if (rsKey !== null) paintRs(rsKey / 4, rsKey);
+      else paintRs(mobile() ? scrubProgress(rs) : scrubProgress(rsScrub));
+      setTimeout(function () {
+        if (reduce || ivMode !== "scroll") paintIvote(ivMode === "before" ? 0 : 1, false);
+        else if (mobile()) paintIvote(ivoteP, false, ivKey === null ? undefined : ivKey);
+        else if (ivKey !== null) paintIvote([0, 0.25, 1][ivKey], false, ivKey);
+        else paintIvote(scrubProgress(ivScrub), false);
+        setTimeout(function () {
+          paintHero(heroK, false);
+          markBooted();
+        }, 0);
+      }, 0);
+    }, 0);
+  }
+
+  setTimeout(finishBoot, 0);
 
   /* ---------- menu ---------- */
   var menuBtn = document.getElementById("menu-btn");
