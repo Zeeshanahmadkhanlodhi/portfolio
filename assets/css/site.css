@@ -70,6 +70,7 @@ button,input{font:inherit;color:inherit}
   .scrub{height:300vh}
   .pin{position:sticky;top:0;height:calc(900px * var(--fit));overflow:hidden;background:var(--proto)}
   .case-scale{width:1440px;height:900px;transform:scale(var(--fit));transform-origin:top left;margin-left:max(0px,calc((100% - 1440px * var(--fit)) / 2))}
+  #work .case-scale{position:relative}
 }
 @media (max-width:800px){
   .hero-sizer,.pin{height:auto;overflow:visible;background:var(--shipped)}
@@ -210,6 +211,7 @@ html.motion-ready [data-at]{transition:opacity .18s var(--ease-land),transform .
 html.motion-ready .rs-pre,html.motion-ready .rs-out{transition:opacity .18s var(--ease-land),transform .18s var(--ease-land)}
 html.js .rs-stage:not(.is-landed) .rs-out{display:none}
 html.js .rs-stage.is-landed .rs-pre{display:none}
+html.js .rs-stage.is-landed .rs-out{display:block}
 html.motion-ready .rs-stage:not(.is-landed) .rs-out{opacity:0;transform:translateY(12px)}
 html.motion-ready .rs-stage.is-landed .rs-pre{opacity:0;transform:translateY(12px)}
 html:not(.motion-ready) .rs-pre,html:not(.motion-ready) .rs-out{transform:none}
