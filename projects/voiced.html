@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voiced · Case study · Zeeshan Ahmad</title>
+<meta name="description" content="Voiced social platform — Flutter TestFlight app, video in the cloud, live audio and translation. Case study by Zeeshan Ahmad.">
+<link rel="canonical" href="https://zeeshan-ahmad.com/projects/voiced.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/fonts-deferred.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/css/fonts-deferred.css"></noscript>
+</head>
+<body class="case-study-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="case-study-top">
+  <a href="../index.html#voiced-feature">← Back to portfolio</a>
+</header>
+<main id="main">
+  <section class="band case-study-hero" aria-labelledby="voiced-title">
+    <div class="wrap">
+      <p class="kicker">Case study · Social · TestFlight</p>
+      <h1 id="voiced-title" class="d">Voiced</h1>
+      <p class="meta">A social product for posts, communities, messaging, live audio and video, and creator tooling. The iOS build is on <b>TestFlight only</b> — not on the public App Store.<i class="src">Site</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="voiced-shape">
+    <div class="wrap prose">
+      <h2 id="voiced-shape">The shape of the platform</h2>
+      <p>Voiced is many small repos coordinated by an umbrella project that holds the database schema, migrations, Docker compose stack, and deploy notes. Users touch three main clients — Flutter mobile, Next.js web, and an ads manager UI — all backed by one core API that owns accounts, the social graph, and realtime events.<i class="src">Repo</i></p>
+      <p>Heavy work is pushed to optional services so the core stays responsive: dedicated realtime for calls and Spaces, a live-video pipeline for broadcast-quality streams, Python services for translation and feed ranking, and a separate ads API. The core validates the user, then delegates over authenticated service-to-service calls.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="voiced-design">
+    <div class="wrap prose">
+      <h2 id="voiced-design">System design in plain terms</h2>
+      <h3>Video lives in object storage, not on the phone</h3>
+      <p>Uploads land in cloud object storage; background workers transcode to streaming-friendly formats (including HLS). Live broadcast uses ingest plus adaptive bitrate outputs on disk for viewers. Group calls are built not to retain full session recordings by default — which matches how we reason about storage growth when originals and renditions both exist.<i class="src">Repo · Site</i></p>
+      <h3>Realtime is a separate plane</h3>
+      <p>The core API stores who is in a Space or call and enforces permissions. A realtime service issues WebRTC credentials, tracks presence, and listens for room lifecycle events from the media provider — with a self-hosted SFU path when a hosted provider is not configured.<i class="src">Repo</i></p>
+      <h3>Feeds are scored outside the request path</h3>
+      <p>A recommendation service reads engagement signals from Postgres, ranks candidates (machine-learned ranker when the model is loaded, otherwise explicit rules), enforces variety so one creator cannot dominate, and caches results for the API to serve quickly.<i class="src">Repo</i></p>
+      <h3>Translation can run on our own hardware</h3>
+      <p>Text, speech synthesis, and transcription can run through a self-hosted stack instead of always calling a cloud AI vendor — including a LiveKit worker that listens in audio Spaces and pushes translated captions when captions are enabled.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="voiced-built">
+    <div class="wrap prose">
+      <h2 id="voiced-built">Capabilities you can trace in code</h2>
+      <ul>
+        <li><b>Voice posts</b> — Posts can carry voice audio with waveform metadata; clients can request transcription for captions on the feed and post detail.<i class="src">Repo</i></li>
+        <li><b>Voice messaging</b> — Direct and group chats support voice notes with a dedicated transcribe endpoint, alongside reactions, pins, stars, passcodes, and voice or video call start routes.<i class="src">Repo</i></li>
+        <li><b>Live video</b> — RTMP-style ingest, parallel ffmpeg ladders for 1080p/720p/480p HLS, viewer playback URLs, and supervision when encoders crash.<i class="src">Repo</i></li>
+        <li><b>Spaces and calls</b> — Live audio rooms plus one-to-one and group calling on mobile (LiveKit, with mediasoup and peer fallback paths).<i class="src">Repo</i></li>
+        <li><b>Reels and explore</b> — Vertical reel feed, bookmarks, topic explore surfaces, and hybrid timelines on web and mobile.<i class="src">Repo</i></li>
+        <li><b>End-to-end encryption</b> — Mobile integrates Signal-style protocols for messaging; the backend carries integration tests around E2EE edge cases.<i class="src">Repo</i></li>
+        <li><b>Ads and creator monetisation</b> — Separate ads API and manager UI for campaigns and feed injection; core also handles wallets, tips, and subscriptions when Stripe is configured.<i class="src">Repo</i></li>
+        <li><b>Bots</b> — A bot runner that can generate content and publish media (including curated Archive.org clip reels) for staging and demos.<i class="src">Repo</i></li>
+      </ul>
+      <p>Voiced-v2 in the repo list is an older Minds-based codebase — useful history, but not the TestFlight app line.<i class="src">Repo</i></p>
+      <p>Where integrations are optional (Stripe, LiveKit, external search), local and CI environments use stubs or mocks. I do not describe those as production rollouts until keys and contracts are real.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-foot">
+    <div class="wrap">
+      <p><a class="btn ghost" href="../index.html#voiced-feature">← Portfolio highlight</a> <a class="btn" href="../index.html#projects">All repositories</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© <span id="year">2026</span> Zeeshan Ahmad</span>
+  <span><a href="../index.html">Home</a></span>
+</footer>
+<script>document.getElementById("year").textContent=String(new Date().getFullYear());</script>
+</body>
+</html>

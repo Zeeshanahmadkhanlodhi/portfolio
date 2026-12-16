@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdventEMR · Case study · Zeeshan Ahmad</title>
+<meta name="description" content="AdventEMR: multi-tenant US clinic EHR — how Zeeshan Ahmad designed and built the platform at AdventEHR.">
+<link rel="canonical" href="https://zeeshan-ahmad.com/projects/adventemr.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/fonts-deferred.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/css/fonts-deferred.css"></noscript>
+</head>
+<body class="case-study-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="case-study-top">
+  <a href="../index.html#adventemr-feature">← Back to portfolio</a>
+</header>
+<main id="main">
+  <section class="band case-study-hero" aria-labelledby="adventemr-title">
+    <div class="wrap">
+      <p class="kicker">Case study · Healthcare</p>
+      <h1 id="adventemr-title" class="d">AdventEMR</h1>
+      <p class="meta">A multi-clinic electronic health record for US ambulatory care — one platform, many independent practices, each with its own data boundary. I lead engineering as Chief Software Engineer at AdventEHR, Newcastle upon Tyne.<i class="src">Site</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-what">
+    <div class="wrap prose">
+      <h2 id="adventemr-what">What it is</h2>
+      <p>AdventEMR is the product we are building for clinics that outgrow a single-server install but do not want a separate product per site. Staff use a modern web app for scheduling, registration, encounters, billing, and documents. A separate console lets our team onboard clinics, tune features per tenant, and support break-glass access when policy allows.</p>
+      <p>The stack is deliberate: a single API front door for browsers, dedicated services behind it for identity, clinical work, scheduling, billing, and files, plus shared validation and UI packages so every screen agrees on the same rules.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-design">
+    <div class="wrap prose">
+      <h2 id="adventemr-design">How the system is designed</h2>
+      <h3>One clinic must never see another clinic’s patients</h3>
+      <p>Multi-tenancy is enforced in the database itself, not only in application filters. Every request runs in a tenant context; sensitive fields can be encrypted per clinic. Staff sign-in supports MFA; privileged support actions require a reason and leave an audit trail.<i class="src">Repo</i></p>
+      <h3>Services instead of a monolith</h3>
+      <p>The gateway handles auth, routing, and readiness checks. Clinical, scheduling, and billing logic stay in separate services so we can test, deploy, and harden PHI-heavy areas independently while the staff UI still talks to one API.<i class="src">Repo</i></p>
+      <h3>Interop and billing are real code paths, not slide decks</h3>
+      <p>There is a FHIR façade, SMART launch flows, and bulk export jobs with automated conformance tests. Claims work includes charge capture, professional claim builders, scrubbing, and denial handling — with mock or stubbed payer connections in dev until a clinic signs live trading-partner agreements.<i class="src">Repo</i></p>
+      <h3>Specialty features are opt-in per clinic</h3>
+      <p>Cardiology modules, immunization registry adapters, imaging worklists, and similar capabilities hang off per-tenant feature flags and clinical settings — so a heart institute and a small family practice do not share the same UI surface by default.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-built">
+    <div class="wrap prose">
+      <h2 id="adventemr-built">What is built today</h2>
+      <ul>
+        <li><b>Agentic chart assistant</b> — Conversational help inside the chart with a large catalog of verified tools (scheduling, clinical actions, billing tasks, navigation). The model can plan multi-step work, call live APIs on the user’s behalf, and pause for explicit confirmation before higher-risk actions. Usage is metered per clinic; without a configured LLM it runs in a safe sandbox mode.<i class="src">Repo</i></li>
+        <li><b>Visit scribe</b> — From an encounter, staff can paste a transcript or send audio; the service drafts SOAP note sections for review before sign-off. With vendor keys configured it uses speech-to-text plus structured drafting; otherwise it returns clearly labelled mock output.<i class="src">Repo</i></li>
+        <li><b>Telehealth</b> — Video visits tie to scheduled appointments: create a session, track status, and join from the calendar. Staff get provider join links in the v2 shell; deeper patient-portal autologin for joins is still on the roadmap.<i class="src">Repo</i></li>
+        <li><b>Patient 360 / HIE</b> — Pull external summary data through pluggable health-information exchange adapters (mock, Metriport, Particle, and related presets). Includes deduplication logic, tenant configuration, and usage metering — live network use still depends on clinic contracts and keys.<i class="src">Repo</i></li>
+        <li><b>Encounters and charge capture</b> — Visit workspace with SOAP documentation, sign/lock, amendments, and charge lines that feed professional claims and coder workflows.<i class="src">Repo</i></li>
+        <li><b>Patient portal (API depth)</b> — Secure messaging, intake questionnaires, proxy access for caregivers, and related portal endpoints — paired with staff-side portal messaging where implemented.<i class="src">Repo</i></li>
+        <li><b>Imaging</b> — Swappable PACS integration with DICOMweb-style routes and an in-app viewer; defaults to mock imaging until a site connects real storage.<i class="src">Repo</i></li>
+        <li><b>Platform admin</b> — Super-admin console to create or suspend clinics, manage feature flags, view usage, and audit support access.<i class="src">Repo</i></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-story">
+    <div class="wrap prose">
+      <h2 id="adventemr-story">How I built it</h2>
+      <p>I did not flip a switch and get a greenfield EHR. We had years of clinic software — custom AdventEHR modules on top of a familiar open-source core — and a growing list of things that only made sense as product behaviour, not as one-off PHP edits. At version 0.2.0 I opened a new line of the repo on purpose: same product intent, but TypeScript services, React staff apps, Postgres, and tests that could keep pace with certification-minded goals.<i class="src">Repo</i></p>
+      <p>I worked module by module, using an internal translation map so every legacy surface had a named target: scheduling and registration first (because that is what front desk lives in), then the encounter workspace, clinical summary, billing eligibility, patient 360, telehealth, scribe, and the assistant. Where the old code was ours, I ported workflows and validation; where it was stock third-party behaviour, I rewrote from specs instead of copying source.<i class="src">Repo</i></p>
+      <p>The assistant was the clearest example of why the new architecture matters. It is not a chat bubble on static HTML — it is a service with conversations, tool execution against the same APIs clinicians use, confirmation flows, and audit events. That only stays trustworthy if tenancy, permissions, and logging are consistent everywhere else.</p>
+      <p>Along the way I optimised for minutes back at the keyboard. If a feature saved the system time but cost the clinician time at the bedside, it did not ship. The portfolio line about that is not marketing — it is how we prioritise in issue triage.</p>
+      <p>Today the monorepo runs in Docker for demos, ships automated API and browser tests for the riskiest flows, and documents an AWS-style deployment outline without pretending the cloud is provisioned from a single button. Production remains operator-run with BAAs and keys the way healthcare actually works.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-foot">
+    <div class="wrap">
+      <p><a class="btn ghost" href="../index.html#adventemr-feature">← Portfolio highlight</a> <a class="btn" href="../index.html#work">More shipped work</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© <span id="year">2026</span> Zeeshan Ahmad</span>
+  <span><a href="../index.html">Home</a></span>
+</footer>
+<script>document.getElementById("year").textContent=String(new Date().getFullYear());</script>
+</body>
+</html>

@@ -170,6 +170,8 @@ html.motion-ready [data-at]{transition:opacity .18s var(--ease-land),transform .
 .row .t{grid-column:8/13;font-size:17px;line-height:1.53;color:var(--ink-2);padding-top:6px;margin:0}
 .row .t b{color:var(--ink);font-weight:600}
 .row .note{margin-top:10px;color:var(--ink-3)}
+.case-feature-band .lede-lg{margin-bottom:8px}
+.row .case-actions{grid-column:8/13;margin:18px 0 0;padding:0}
 .nums{grid-column:3/13;display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:4px}
 .nums>div{border-left:1px solid var(--ink);padding:2px 0 0 16px}
 .nums .v{font-family:var(--f-d);font-weight:700;font-stretch:75%;font-size:72px;line-height:.9;letter-spacing:-.02em}
@@ -295,6 +297,22 @@ html:not(.js) .iv-stage{--x:48px}
 .prose{max-width:72ch}
 .prose p{color:var(--ink-2)}
 .prose b{color:var(--ink)}
+.case-study-page{min-height:100vh}
+.case-study-top{padding:32px var(--m) 0;max-width:1440px;margin:0 auto}
+.case-study-top a{font-weight:600;color:var(--ink);text-decoration:none}
+.case-study-top a:hover{text-decoration:underline;text-underline-offset:3px}
+.case-study-hero{margin:16px 0 0}
+.case-study-hero h1{font-family:var(--f-d);font-weight:700;font-stretch:75%;font-size:clamp(48px,7vw,88px);line-height:.95;letter-spacing:-.02em;margin:12px 0 16px;max-width:14ch}
+.case-study-hero .meta{font-size:17px;line-height:1.5;color:var(--ink-2);max-width:52ch}
+.case-study-section{padding:40px 0;border-top:1px solid var(--ink)}
+.case-study-section h2{font-family:var(--f-d);font-weight:700;font-stretch:75%;font-size:clamp(32px,4vw,48px);line-height:1;letter-spacing:-.015em;margin:0 0 16px}
+.case-study-section h3{font-family:var(--f-d);font-weight:700;font-stretch:75%;font-size:24px;margin:24px 0 8px}
+.case-study-section ul{margin:0 0 16px;padding-left:1.2em;color:var(--ink-2)}
+.case-study-section li{margin:0 0 8px}
+.case-study-section dl{margin:16px 0 0;display:grid;grid-template-columns:minmax(120px,160px) 1fr;gap:8px 20px;font-size:15px}
+.case-study-section dt{font-family:var(--f-m);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.case-study-section dd{margin:0;color:var(--ink-2)}
+.case-study-foot{padding:48px 0 80px}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .tag{font-family:var(--f-m);font-size:11px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:6px 10px}
 .tag.private{border-style:dashed}
@@ -411,6 +429,7 @@ html.reduce [data-at]{transform:none}
   .body{padding:40px 0 8px}
   .row{display:block;padding:18px 0 28px}
   .row h3{font-size:30px;margin:8px 0 10px}
+  .row .case-actions{margin-top:14px}
   .nums{grid-template-columns:1fr 1fr;row-gap:18px}
   .nums .v{font-size:48px}
   .casefoot{display:block;padding:8px 20px 36px}
