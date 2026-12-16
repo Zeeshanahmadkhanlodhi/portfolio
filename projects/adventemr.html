@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdventEMR · Case study · Zeeshan Ahmad</title>
+<meta name="description" content="AdventEMR: multi-tenant US ambulatory EHR — gateway BFF, Postgres RLS, HIPAA-minded audit and encryption. Case study by Zeeshan Ahmad.">
+<link rel="canonical" href="https://zeeshan-ahmad.com/projects/adventemr.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/fonts-deferred.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../assets/css/fonts-deferred.css"></noscript>
+</head>
+<body class="case-study-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="case-study-top">
+  <a href="../index.html#adventemr-feature">← Back to portfolio</a>
+</header>
+<main id="main">
+  <section class="band case-study-hero" aria-labelledby="adventemr-title">
+    <div class="wrap">
+      <p class="kicker">Case study · Healthcare</p>
+      <h1 id="adventemr-title" class="d">AdventEMR</h1>
+      <p class="meta">Multi-tenant ambulatory electronic health record for independent US clinics. Proprietary product (emr-v2 line). Zeeshan Ahmad, Chief Software Engineer at AdventEHR, Newcastle upon Tyne.<i class="src">Site</i></p>
+      <p class="meta"><span class="surf web">Web</span> React staff SPA · React super-admin console · Node microservices · PostgreSQL 16</p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-at-a-glance">
+    <div class="wrap prose">
+      <h2 id="adventemr-at-a-glance">At a glance</h2>
+      <p>AdventEMR is a clean-room US ambulatory EHR: domain ideas from the category, but <b>not a fork of OpenEMR</b> and no GPL code in the tree. Many clinics share one platform; specialty modules and state registries are opt-in per tenant through <code>feature_flags</code> and <code>settings.clinical</code>, not hardcoded product behaviour.<i class="src">Repo</i></p>
+      <dl>
+        <dt>Monorepo</dt><dd>pnpm workspaces + Turborepo; shared <code>@emr/types</code>, <code>@emr/schemas</code> (Zod), <code>@emr/ui</code>, <code>@emr/database</code>, <code>@emr/common</code></dd>
+        <dt>Clients</dt><dd>Clinic staff SPA (Vite/React) and platform super-admin SPA</dd>
+        <dt>Edge</dt><dd>API gateway as BFF on port 3000 — OpenAPI, health/ready, routes to upstream services</dd>
+        <dt>Services</dt><dd>Identity + tenancy, clinical, scheduling, billing + insurance, documents + notifications, background worker</dd>
+        <dt>Data</dt><dd>PostgreSQL 16 with row-level security; document uploads on local volume or S3-compatible storage when configured</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-architecture">
+    <div class="wrap prose">
+      <h2 id="adventemr-architecture">System design</h2>
+      <h3>Gateway and service boundaries</h3>
+      <p>Browser clients talk only to the gateway. The gateway fans out to dedicated services — identity (auth, tenancy, MFA), clinical (patients, encounters, SOAP notes, problem/allergy/medication lists), scheduling, billing (eligibility, claims scaffolding), and documents (uploads, notifications). That split keeps PHI-heavy domains isolated while the staff UI sees one API surface.<i class="src">Repo</i></p>
+      <h3>Multi-tenancy with Postgres RLS</h3>
+      <p>Every tenant-owned row carries <code>tenant_id</code>. Application code runs queries inside <code>SET LOCAL app.tenant_id</code> per transaction via <code>@emr/common/runAsTenant</code>. The app database role (<code>emr_app</code>) does not use <code>BYPASSRLS</code>; <code>tenant.db_route</code> is reserved for premium dedicated databases later.<i class="src">Repo</i></p>
+      <h3>HIPAA-minded controls in code</h3>
+      <ul>
+        <li>PHI audit on read and write (<code>audit.audit_event</code>), including tamper-chained payloads where implemented</li>
+        <li>Field encryption for sensitive values such as SSN using per-tenant envelope encryption in <code>@emr/common/crypto</code></li>
+        <li>TOTP MFA enroll and verify on staff login</li>
+        <li><code>safeLog</code> redaction so PHI does not land in application logs</li>
+        <li>Break-glass impersonation for super-admins only — reason required and audited</li>
+      </ul>
+      <h3>Events and async work</h3>
+      <p>An <code>audit.outbox</code> event stream exists; the MVP worker marks events published (log relay today). AWS deployment docs describe EventBridge + SQS for a fuller relay in a later phase — nothing in the repo provisions cloud resources by itself.<i class="src">Repo</i></p>
+      <h3>Interop and billing (honest status)</h3>
+      <p>US Core FHIR, SMART, and bulk <code>$export</code> are <b>partial</b> — automated Inferno-aligned tests exist in CI, but formal ONC certification is a separate track. Stedi eligibility returns synthetic 271 without a live API key (stub). Notifications (SES/Twilio) enqueue outbox events only until configured. eRx/EPCS adapters include mock/WENO/DoseSpot paths; EPCS is not DEA-certified in this codebase. Claims 837P / ERA 835 / denials have scrubber, mock clearinghouse, and denial APIs — not presented here as live payer production.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-advanced">
+    <div class="wrap prose">
+      <h2 id="adventemr-advanced">Advanced features in the tree</h2>
+      <ul>
+        <li><b>Per-tenant clinical modules</b> — specialty APIs (e.g. cardiology) and DICOM modality worklist behind feature flags; immunization registry HL7 VXU adapters (mock default, state profiles documented)</li>
+        <li><b>Encounter workflow</b> — encounters with SOAP documentation and sign-off; charge capture and coder queue toward professional claims</li>
+        <li><b>Imaging</b> — swappable PACS adapter (mock + HTTP), DICOMweb QIDO/WADO/STOW routes and viewer UI in code</li>
+        <li><b>Patient portal API (partial)</b> — messaging, labs, payment session provider (mock in CI), intake/refill/proxy extensions</li>
+        <li><b>AI scribe trust path</b> — consent, evidence, and review hooks on encounters with Playwright coverage in repo tests</li>
+        <li><b>Staff SSO</b> — SAML/OIDC per-tenant configuration on identity service</li>
+        <li><b>Super-admin plane</b> — create/suspend/delete clinics, usage views, feature flags JSON per tenant, audited break-glass user pick via members API</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band case-study-section" aria-labelledby="adventemr-story">
+    <div class="wrap prose">
+      <h2 id="adventemr-story">How I built it (short story)</h2>
+      <p>The product line started from an earlier <code>emr</code> MVP; <b>emr-v2</b> branches at v0.2.0 as the place for the next iteration of features and hardening — not a patch on legacy PHP, but a TypeScript monorepo shaped for many clinics on one database.<i class="src">Repo</i></p>
+      <p>I anchored the design on three decisions early. First, <b>tenant isolation in the database</b>, not only in application filters: RLS plus a no-bypass app role so a missed <code>WHERE</code> clause cannot become a cross-clinic leak. Second, <b>one gateway contract</b> for both SPAs so OpenAPI, auth, and readiness stay centralized while services stay small enough to reason about. Third, <b>shared Zod schemas</b> shipped as packages so the staff UI, super-admin console, and services agree on the same validation rules without copy-paste DTOs.</p>
+      <p>From there it was vertical slices: identity and MFA, patients and insurance coverage, scheduling, encounters and sign, document upload to a volume, then the harder edges — FHIR façade tests, billing builders, portal depth, and compliance gates documented in the repo’s gap matrices. Docker Compose and <code>install.sh</code> give a one-command demo stack; CI runs unit tests on common/database/identity and optional live E2E when the stack is up. Production is outlined for ECS Fargate and RDS with encrypted storage and secrets manager — operators still apply their own HIPAA BAA and infrastructure.<i class="src">Repo</i></p>
+    </div>
+  </section>
+
+  <section class="band case-study-foot">
+    <div class="wrap">
+      <p><a class="btn ghost" href="../index.html#adventemr-feature">← Portfolio highlight</a> <a class="btn" href="../index.html#work">RecruitSy timeline</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© <span id="year">2026</span> Zeeshan Ahmad · AdventEMR case study</span>
+  <span><a href="../index.html">Home</a></span>
+</footer>
+<script>document.getElementById("year").textContent=String(new Date().getFullYear());</script>
+</body>
+</html>
