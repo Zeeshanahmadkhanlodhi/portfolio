@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Voiced · Case study · Zeeshan Ahmad</title>
-<meta name="description" content="Voiced: Flutter TestFlight social platform — Express API, Next.js web, LiveKit realtime, FFmpeg HLS, self-hosted translation and feed ranking.">
+<meta name="description" content="Voiced social platform — Flutter TestFlight app, video in the cloud, live audio and translation. Case study by Zeeshan Ahmad.">
 <link rel="canonical" href="https://zeeshan-ahmad.com/projects/voiced.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.png" type="image/png">
@@ -22,69 +22,47 @@
     <div class="wrap">
       <p class="kicker">Case study · Social · TestFlight</p>
       <h1 id="voiced-title" class="d">Voiced</h1>
-      <p class="meta">Full-stack social platform: posts, communities, messaging, live audio/video, reels, and admin tooling. The primary mobile client is on <b>TestFlight only</b> — not distributed on the public App Store.<i class="src">Site</i></p>
-      <p class="meta"><span class="surf web">Web</span> <span class="surf">Mobile</span> <span class="surf ai">AI</span> Flutter 1.0.8+12 · Next.js 14 · Express + Socket.io · PostgreSQL 15 · Redis 7</p>
+      <p class="meta">A social product for posts, communities, messaging, live audio and video, and creator tooling. The iOS build is on <b>TestFlight only</b> — not on the public App Store.<i class="src">Site</i></p>
     </div>
   </section>
 
-  <section class="band case-study-section" aria-labelledby="voiced-platform">
+  <section class="band case-study-section" aria-labelledby="voiced-shape">
     <div class="wrap prose">
-      <h2 id="voiced-platform">Platform shape</h2>
-      <p><b>voiced-v1</b> is the umbrella repository: PostgreSQL schema, 81 tracked SQL migrations, Docker Compose for Postgres and Redis, deploy scripts, and git submodule links to each service repo. Clients call one core API (REST + WebSocket); optional microservices hang off internal HTTP with shared secrets.<i class="src">Repo</i></p>
-      <dl>
-        <dt>Core API</dt><dd><b>voiced-backend</b> — 36 route modules, Bull workers for transcode, media optimization, notifications, feed compute, and more; Socket.io with optional Redis adapter for horizontal scale</dd>
-        <dt>Web</dt><dd><b>voiced-frontend</b> — Next.js 14 App Router, TanStack Query, Zustand, Socket.io client, LiveKit client (100+ app routes in the umbrella README counts)</dd>
-        <dt>Mobile</dt><dd><b>voiced-mobile</b> — Flutter 3.7+, go_router, Dio, Firebase messaging, LiveKit and mediasoup clients, CallKit integration, Signal protocol library for E2EE-related messaging features</dd>
-        <dt>Realtime plane</dt><dd><b>voiced-realtime</b> — SFU token issuance, Redis presence, LiveKit webhooks forwarding lifecycle to core</dd>
-        <dt>Self-hosted SFU</dt><dd><b>voiced-mediasoup-worker</b> — used when LiveKit env is unset</dd>
-        <dt>Live broadcast</dt><dd><b>voiced-live-video</b> — RTMP/WHIP ingress, parallel FFmpeg ABR HLS (1080p / 720p / 480p)</dd>
-        <dt>Translation</dt><dd><b>voiced-translate</b> — NLLB text MT, Piper TTS, faster-whisper STT; <b>voiced-translate-agent</b> — LiveKit worker for live Space captions</dd>
-        <dt>Feed ranking</dt><dd><b>voiced-recommendation</b> — FastAPI service scoring candidates with LightGBM v2 when loaded, rule-based v1 fallback, author-diversity caps, Redis sorted-set cache</dd>
-        <dt>Ads</dt><dd><b>voiced-ads</b> API + <b>voiced-ads-ui</b> Next.js manager; core proxies authenticated requests</dd>
-        <dt>Bots</dt><dd><b>voiced-bots</b> — simulated users and automated content (OpenAI-assisted in tooling)</dd>
-        <dt>Legacy line</dt><dd><b>voiced-v2</b> — separate Minds open-source social codebase (PHP); not the active TestFlight product line</dd>
-      </dl>
+      <h2 id="voiced-shape">The shape of the platform</h2>
+      <p>Voiced is many small repos coordinated by an umbrella project that holds the database schema, migrations, Docker compose stack, and deploy notes. Users touch three main clients — Flutter mobile, Next.js web, and an ads manager UI — all backed by one core API that owns accounts, the social graph, and realtime events.<i class="src">Repo</i></p>
+      <p>Heavy work is pushed to optional services so the core stays responsive: dedicated realtime for calls and Spaces, a live-video pipeline for broadcast-quality streams, Python services for translation and feed ranking, and a separate ads API. The core validates the user, then delegates over authenticated service-to-service calls.<i class="src">Repo</i></p>
     </div>
   </section>
 
   <section class="band case-study-section" aria-labelledby="voiced-design">
     <div class="wrap prose">
-      <h2 id="voiced-design">Top system design ideas</h2>
-      <h3>Core owns product truth; realtime owns WebRTC credentials</h3>
-      <p>Spaces, group calls, and live video streams are rows and permissions in the core API. <b>voiced-realtime</b> mints SFU tokens and handles LiveKit webhooks; core receives internal events (presence, room finished, egress updates) over authenticated internal routes. That keeps auth and social graph in one place while media scale-out stays replaceable (LiveKit → mediasoup → mesh fallback).<i class="src">Repo</i></p>
-      <h3>Object storage + worker pipelines for video</h3>
-      <p>Uploads can go to S3-compatible storage (Backblaze B2 / DO Spaces in configuration). Bull workers run FFmpeg transcoding and HLS renditions; live broadcast can use a dedicated service with rolling segment windows on disk. Group calls are designed not to retain full recordings by default — aligned with the portfolio note that posted originals plus renditions do not shrink total stored size.<i class="src">Repo · Site</i></p>
-      <h3>Internal microservice mesh with shared secrets</h3>
-      <p>Translation, ads, live video, realtime, and the translate agent each expose <code>/internal/v1</code> routes guarded by <code>X-Voiced-Internal-Secret</code> (and user id headers where needed). Core remains the only public edge for mobile and web JWTs.<i class="src">Repo</i></p>
-      <h3>Realtime social layer</h3>
-      <p>Socket.io drives messages, notifications, and read receipts; Redis adapter supports multiple API instances. Search can use Elasticsearch with a DB fallback path in the backend.<i class="src">Repo</i></p>
-      <h3>Feed quality as a separate scoring service</h3>
-      <p>The recommendation service pulls engagement signals from Postgres, prefers a LightGBM v2 ranker when the model is ready, falls back to explicit rule scoring, enforces per-author diversity, and writes the ranked set to Redis for the core API to serve.<i class="src">Repo</i></p>
+      <h2 id="voiced-design">System design in plain terms</h2>
+      <h3>Video lives in object storage, not on the phone</h3>
+      <p>Uploads land in cloud object storage; background workers transcode to streaming-friendly formats (including HLS). Live broadcast uses ingest plus adaptive bitrate outputs on disk for viewers. Group calls are built not to retain full session recordings by default — which matches how we reason about storage growth when originals and renditions both exist.<i class="src">Repo · Site</i></p>
+      <h3>Realtime is a separate plane</h3>
+      <p>The core API stores who is in a Space or call and enforces permissions. A realtime service issues WebRTC credentials, tracks presence, and listens for room lifecycle events from the media provider — with a self-hosted SFU path when a hosted provider is not configured.<i class="src">Repo</i></p>
+      <h3>Feeds are scored outside the request path</h3>
+      <p>A recommendation service reads engagement signals from Postgres, ranks candidates (machine-learned ranker when the model is loaded, otherwise explicit rules), enforces variety so one creator cannot dominate, and caches results for the API to serve quickly.<i class="src">Repo</i></p>
+      <h3>Translation can run on our own hardware</h3>
+      <p>Text, speech synthesis, and transcription can run through a self-hosted stack instead of always calling a cloud AI vendor — including a LiveKit worker that listens in audio Spaces and pushes translated captions when captions are enabled.<i class="src">Repo</i></p>
     </div>
   </section>
 
-  <section class="band case-study-section" aria-labelledby="voiced-advanced">
+  <section class="band case-study-section" aria-labelledby="voiced-built">
     <div class="wrap prose">
-      <h2 id="voiced-advanced">Most advanced features built</h2>
+      <h2 id="voiced-built">Capabilities you can trace in code</h2>
       <ul>
-        <li><b>Live video ABR pipeline</b> — three parallel FFmpeg processes per stream, master playlist, crash supervisor with backoff, stats in Redis, optional LiveKit egress path when RTMP transcode is disabled</li>
-        <li><b>Live Space translation agent</b> — faster-whisper on the speaker track, NLLB translation per target language, captions pushed back to core for listeners (Phase 3; Piper audio tracks noted as follow-up in agent README)</li>
-        <li><b>Voice posts</b> — server-persisted waveforms, auto/manual transcription captions on web and mobile</li>
-        <li><b>Calls and Spaces</b> — LiveKit-first with mediasoup worker and client mesh fallback; mobile integrates CallKit and WebRTC stacks</li>
-        <li><b>Self-hosted translation stack</b> — replaces OpenAI for text/voice translation and much transcription when engines are set to NLLB/Piper/whisper</li>
-        <li><b>End-to-end encryption tests</b> — dedicated integration tests in the backend; mobile depends on Signal protocol library for encrypted messaging flows</li>
-        <li><b>Ads manager</b> — separate ads database tables, campaign CRUD, feed injection, Stripe top-up webhook forwarding when configured</li>
-        <li><b>Explore and reels</b> — topic feeds (news/sports/entertainment), hybrid timelines, reels bookmarks, community moderation tooling</li>
+        <li><b>Voice posts</b> — Posts can carry voice audio with waveform metadata; clients can request transcription for captions on the feed and post detail.<i class="src">Repo</i></li>
+        <li><b>Voice messaging</b> — Direct and group chats support voice notes with a dedicated transcribe endpoint, alongside reactions, pins, stars, passcodes, and voice or video call start routes.<i class="src">Repo</i></li>
+        <li><b>Live video</b> — RTMP-style ingest, parallel ffmpeg ladders for 1080p/720p/480p HLS, viewer playback URLs, and supervision when encoders crash.<i class="src">Repo</i></li>
+        <li><b>Spaces and calls</b> — Live audio rooms plus one-to-one and group calling on mobile (LiveKit, with mediasoup and peer fallback paths).<i class="src">Repo</i></li>
+        <li><b>Reels and explore</b> — Vertical reel feed, bookmarks, topic explore surfaces, and hybrid timelines on web and mobile.<i class="src">Repo</i></li>
+        <li><b>End-to-end encryption</b> — Mobile integrates Signal-style protocols for messaging; the backend carries integration tests around E2EE edge cases.<i class="src">Repo</i></li>
+        <li><b>Ads and creator monetisation</b> — Separate ads API and manager UI for campaigns and feed injection; core also handles wallets, tips, and subscriptions when Stripe is configured.<i class="src">Repo</i></li>
+        <li><b>Bots</b> — A bot runner that can generate content and publish media (including curated Archive.org clip reels) for staging and demos.<i class="src">Repo</i></li>
       </ul>
-      <p>Stripe, LiveKit, SMTP, and external search are integrated behind configuration — local dev runs with stubs where documented. I do not describe sandbox or mock vendor paths as live production integrations.<i class="src">Repo</i></p>
-    </div>
-  </section>
-
-  <section class="band case-study-section" aria-labelledby="voiced-ops">
-    <div class="wrap prose">
-      <h2 id="voiced-ops">How the repos fit together</h2>
-      <p>Day-to-day development starts from <b>voiced-v1</b>: <code>docker compose up</code> for Postgres and Redis, <code>migrate-all.sh</code> for schema ordering, then backend and frontend dev servers. Submodule repos are where feature work lands before the umbrella records the new revision. Optional compose profiles start realtime, live video, translate, and ads stacks when env vars are set.<i class="src">Repo</i></p>
-      <p>Mobile builds target iOS TestFlight (version 1.0.8+12 in repo); push notifications use Firebase on the client. This case study does not link private repositories or reproduce any credentials from backend debug files.<i class="src">Repo · Site</i></p>
+      <p>Voiced-v2 in the repo list is an older Minds-based codebase — useful history, but not the TestFlight app line.<i class="src">Repo</i></p>
+      <p>Where integrations are optional (Stripe, LiveKit, external search), local and CI environments use stubs or mocks. I do not describe those as production rollouts until keys and contracts are real.<i class="src">Repo</i></p>
     </div>
   </section>
 
@@ -95,7 +73,7 @@
   </section>
 </main>
 <footer>
-  <span>© <span id="year">2026</span> Zeeshan Ahmad · Voiced case study</span>
+  <span>© <span id="year">2026</span> Zeeshan Ahmad</span>
   <span><a href="../index.html">Home</a></span>
 </footer>
 <script>document.getElementById("year").textContent=String(new Date().getFullYear());</script>
