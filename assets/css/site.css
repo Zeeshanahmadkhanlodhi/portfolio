@@ -179,6 +179,11 @@ html.motion-ready [data-at]{transition:opacity .18s var(--ease-land),transform .
 .nums .c{font-size:15px;line-height:1.45;color:var(--ink-2);margin-top:10px}
 .nums .c s{color:var(--ink-3)}
 .withheld{grid-column:3/13;margin:22px 0 0;font-family:var(--f-m);font-size:12px;color:var(--ink-3)}
+.caps{grid-column:3/13;display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--g);margin-top:4px}
+.caps>div{border-left:1px solid var(--ink);padding:2px 0 0 16px}
+.caps .v{font-family:var(--f-d);font-weight:700;font-stretch:75%;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.caps .c{font-size:15px;line-height:1.45;color:var(--ink-2);margin-top:10px}
+.body .case-actions.row-know{text-align:right;margin:8px 0 0;padding:0 0 48px}
 .casefoot{padding:8px var(--m) 64px;max-width:1440px;margin:0 auto;font-family:var(--f-m);font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;gap:24px}
 .casefoot a{color:inherit}
 
@@ -187,6 +192,11 @@ html.motion-ready [data-at]{transition:opacity .18s var(--ease-land),transform .
 .rs-stage .layer{position:absolute;inset:0}
 .rs-stage .layer.shipped{background:var(--shipped);clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .rs-stage .stripe{background:var(--ai)}
+.rs-stage.stripe-web .stripe{background:var(--web)}
+.rs-stage.stripe-omni .stripe{background:linear-gradient(var(--web) 0 33.33%,var(--mobile) 33.33% 66.66%,var(--ai) 66.66%)}
+.rs-out-caps .num{display:none}
+.rs-out-caps .lab{margin-bottom:8px}
+.rs-out-caps .sub{text-align:right;font-size:15px;line-height:1.5;max-width:28em;margin-left:auto}
 .rs-stage .handle{top:716px}
 .rs-stage .side{top:50px;line-height:1;white-space:nowrap}
 .bar{position:absolute;z-index:7;left:var(--m);top:26px;right:calc(100% - 1184px + 24px);display:flex;justify-content:space-between;align-items:center;font-family:var(--f-m);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
@@ -430,8 +440,9 @@ html.reduce [data-at]{transform:none}
   .row{display:block;padding:18px 0 28px}
   .row h3{font-size:30px;margin:8px 0 10px}
   .row .case-actions{margin-top:14px}
-  .nums{grid-template-columns:1fr 1fr;row-gap:18px}
+  .nums,.caps{grid-template-columns:1fr 1fr;row-gap:18px}
   .nums .v{font-size:48px}
+  .body .case-actions.row-know{text-align:left;padding-bottom:32px}
   .casefoot{display:block;padding:8px 20px 36px}
   .casefoot p{margin:0 0 10px}
   .rs-stage{height:auto;min-height:1680px;--y:248px}
