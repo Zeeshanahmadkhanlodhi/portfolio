@@ -148,27 +148,230 @@
   </div>
 </section>
 
-<section class="band case-feature-band" id="featured-cases" aria-labelledby="featured-cases-title">
-  <div class="wrap">
-    <p class="kicker"><span>02</span> Work</p>
-    <h2 id="featured-cases-title" class="d">Case studies, before the timeline.</h2>
-    <p class="lede-lg">Two platforms I am building now — healthcare infrastructure and a social product on TestFlight. Scan the highlights; each opens a full write-up.<i class="src">Site</i></p>
+<div class="scrub" id="adventemr-scrub">
+<div class="pin">
+<div class="case-scale">
+<section class="stage rs-stage stripe-web" id="adventemr" aria-label="AdventEMR, healthcare platform">
+  <div class="layer ruled"></div>
+  <div class="layer shipped"></div>
+  <div class="stripe" title="Web"></div>
+  <div class="front" aria-hidden="true"></div>
+  <span class="side l" aria-hidden="true">Shipped <span class="dsk">←</span><span class="mob">↑</span></span>
+  <span class="side r" aria-hidden="true"><span class="dsk">→</span><span class="mob">↓</span> In progress</span>
+  <button class="handle" id="ae-handle" type="button" role="slider" aria-label="Time on AdventEMR" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Phase 0: brief"><span class="ar" aria-hidden="true">‹</span><span id="ae-date">Phase 0</span><span class="ar" aria-hidden="true">›</span></button>
+  <p class="sr">On a large screen the boundary moves as you scroll. Arrow keys step phase by phase.</p>
 
-    <article class="row case-feature-row" id="adventemr-feature">
-      <div class="k"><span>Web · Healthcare</span>AdventEMR</div>
-      <h3>One platform, many clinics, zero crossed charts.</h3>
-      <p class="t">US ambulatory EHR I am building at AdventEHR: staff web app, platform admin console, and services for scheduling, encounters, billing, and documents. Tenant isolation, audit trails, and an agentic chart assistant that can take real actions with confirmation — plus scribe, telehealth, patient 360, and portal depth in the same codebase.<i class="src">Repo</i></p>
-      <p class="case-actions"><a class="btn" href="projects/adventemr.html">Know more <span aria-hidden="true">→</span></a></p>
-    </article>
+  <header class="bar"><span>ZA — <a href="#work">Work</a> / Case 01</span><span class="jump"><a href="#top">Hero</a> · <a href="#voiced">Case 02 Voiced</a></span></header>
+  <div class="rs-title">
+    <h2 class="d">AdventEMR</h2>
+    <p>US ambulatory EHR · AdventEHR · Newcastle upon Tyne<i class="src">Site</i><span class="surf web">Web</span><span class="surf ai">AI</span></p>
+  </div>
 
-    <article class="row case-feature-row" id="voiced-feature">
-      <div class="k"><span>Web · Mobile · AI</span>Voiced</div>
-      <h3>Social video that scales past the phone.</h3>
-      <p class="t">Flutter (TestFlight), web, and a core API with realtime messaging, voice posts, voice notes in chat, live Spaces, adaptive live video, self-hosted translation, and a ranked For You feed. Media uploads live in the cloud; workers handle transcode and notifications.<i class="src">Repo</i> TestFlight only — not on the App Store.<i class="src">Site</i></p>
-      <p class="case-actions"><a class="btn" href="projects/voiced.html">Know more <span aria-hidden="true">→</span></a></p>
-    </article>
+  <div class="rs-notes">
+    <div class="ng">
+      <h3>Brief</h3>
+      <div class="ln">— one platform, many independent clinics<i class="src">Repo</i></div>
+      <div class="ln">— staff web app plus platform admin console<i class="src">Repo</i></div>
+      <div class="ln">— scheduling, encounters, billing, documents<i class="src">Repo</i></div>
+      <div class="ln">— zero crossed patient charts<i class="src">Site</i></div>
+    </div>
+    <div class="ng">
+      <h3>Constraints</h3>
+      <div class="ln">— clinicians resist tech that costs patient time<i class="src">Site</i></div>
+      <div class="ln">— AI drafts and finds records; not judgement calls<i class="src">Site</i></div>
+      <div class="ln">— BAAs, keys, and operator-run production<i class="src">Repo</i></div>
+    </div>
+    <div class="ng">
+      <h3>Decisions</h3>
+      <div class="ln">— tenancy enforced in the database, not filters alone<i class="src">Repo</i></div>
+      <div class="ln">— gateway plus separate clinical, scheduling, billing services<i class="src">Repo</i></div>
+      <div class="ln">— v0.2 line: TypeScript services, React, Postgres, tests<i class="src">Repo</i></div>
+      <div class="ln">— module-by-module migration from legacy, not a big bang<i class="src">Repo</i></div>
+    </div>
+  </div>
+
+  <div class="rs-pre" id="ae-pre">
+    <div class="big d">Multi-clinic EHR</div>
+    <p>— the brief, Phase 0 · minutes back at the keyboard, or it does not ship<i class="src">Site</i></p>
+  </div>
+  <div class="rs-out rs-out-caps" id="ae-out">
+    <div class="lab"><i aria-hidden="true"></i>Now · building</div>
+    <p class="sub"><b>Agentic chart assistant</b> with confirmed actions · <b>FHIR façade</b> and bulk export tests · <b>Scribe</b>, telehealth, patient 360, portal APIs<i class="src">Repo</i></p>
+  </div>
+
+  <div class="gap is-hidden" id="ae-gap">Private repos — screens on request.</div>
+
+  <div class="future" role="note" aria-label="AdventEMR follow-up">
+    <h3>Still in progress <span class="dsk">→</span><span class="mob">↓</span></h3>
+    <div class="ln">— production remains operator-run with real clinic keys and agreements<i class="src">Repo</i></div>
+  </div>
+
+  <div class="ba" id="ae-ba" hidden>
+    <span class="m">Reduced motion</span>
+    <button type="button" data-ba="before" aria-pressed="false">Before</button>
+    <button type="button" data-ba="after" aria-pressed="true">After</button>
+  </div>
+
+  <div class="axis" aria-hidden="true">
+    <div class="line"></div>
+    <div class="done"></div>
+    <span class="span4 dsk">Phases 0 → now <i class="src">Repo</i></span>
+    <span class="tk on" data-p="0" style="--dx:0px;--my:248px"></span>
+    <span class="tl" style="--lx:0px"><b>Phase 0</b>brief</span>
+    <span class="tk" data-p="0.25" style="--dx:568px;--my:794px"></span>
+    <span class="tl" style="--lx:544px"><b>Phase 1</b>tenancy</span>
+    <span class="tk" data-p="0.5" style="--dx:803px;--my:1020px"></span>
+    <span class="tl" style="--lx:779px"><b>Phase 2</b>clinical</span>
+    <span class="tk" data-p="0.75" style="--dx:984px;--my:1194px"></span>
+    <span class="tl" style="--lx:960px"><b>Phase 3</b>assistant</span>
+    <span class="tk end" data-p="1" style="--dx:1136px;--my:1340px"></span>
+    <span class="tl" style="--lx:1016px;--ta:right"><b>Now</b>platform</span>
   </div>
 </section>
+</div>
+</div>
+</div>
+
+<div class="body wrap" id="adventemr-body">
+  <div class="row"><div class="k"><span>01</span>Problem</div>
+    <h3>One platform, many clinics, zero crossed charts.</h3>
+    <p class="t">Clinics that outgrow a single-server install still need a hard data boundary per site. Staff cannot wait on tools that steal minutes from patients — and impressive features that save the system time but cost clinician time do not ship.<i class="src">Site · Repo</i></p>
+  </div>
+  <div class="row"><div class="k"><span>02</span>Decision</div>
+    <h3>Tenancy in the database. Services, not a monolith.</h3>
+    <p class="t">Every request runs in tenant context; sensitive fields can be encrypted per clinic. A gateway handles auth and routing; clinical, scheduling, and billing logic stay in separate services so PHI-heavy areas can be tested and deployed independently.<i class="src">Repo</i></p>
+  </div>
+  <div class="row"><div class="k"><span>03</span>Trade-off</div>
+    <h3>Module-by-module migration, not a freeze.</h3>
+    <p class="t">Opening the v0.2 monorepo on purpose meant re-porting scheduling and registration first, then encounters, billing, telehealth, scribe, and the assistant — slower than copying legacy PHP, but the only way the assistant can call the same APIs clinicians use with auditable confirmations.<i class="src">Repo</i></p>
+  </div>
+  <div class="row"><div class="k"><span>04</span>Shipped</div>
+    <div class="caps">
+      <div><div class="v">Assistant</div><div class="c">Verified tools, multi-step plans, explicit confirmation on higher-risk actions<i class="src">Repo</i></div></div>
+      <div><div class="v">Interop</div><div class="c">FHIR façade, SMART flows, bulk export jobs with conformance tests<i class="src">Repo</i></div></div>
+      <div><div class="v">Clinical</div><div class="c">Encounters, charge capture, scribe drafts, telehealth sessions<i class="src">Repo</i></div></div>
+      <div><div class="v">Platform</div><div class="c">Super-admin console, per-tenant feature flags, audit trails<i class="src">Repo</i></div></div>
+    </div>
+  </div>
+  <div class="row"><div class="k"><span>05</span>Do differently</div>
+    <h3>Minutes back, or it does not ship.</h3>
+    <p class="t">That line is how we triage issues: if it saves the system time and costs the clinician time at the bedside, it waits.<i class="src">Site</i></p>
+  </div>
+  <p class="case-actions row-know"><a class="btn" href="projects/adventemr.html">Know more <span aria-hidden="true">→</span></a></p>
+</div>
+<p class="casefoot"><span>s(t) = 2λ√(αt) — the front moves like the phase boundary in the IEEE HOLM 2024 paper · <a href="https://doi.org/10.1109/HOLM56222.2024.10768556">DOI 10.1109/HOLM56222.2024.10768556</a></span></p>
+
+<div class="scrub" id="voiced-scrub">
+<div class="pin">
+<div class="case-scale">
+<section class="stage rs-stage stripe-omni" id="voiced" aria-label="Voiced, social platform">
+  <div class="layer ruled"></div>
+  <div class="layer shipped"></div>
+  <div class="stripe" title="Web · Mobile · AI"></div>
+  <div class="front" aria-hidden="true"></div>
+  <span class="side l" aria-hidden="true">Shipped <span class="dsk">←</span><span class="mob">↑</span></span>
+  <span class="side r" aria-hidden="true"><span class="dsk">→</span><span class="mob">↓</span> In progress</span>
+  <button class="handle" id="vd-handle" type="button" role="slider" aria-label="Time on Voiced" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Phase 0: brief"><span class="ar" aria-hidden="true">‹</span><span id="vd-date">Phase 0</span><span class="ar" aria-hidden="true">›</span></button>
+  <p class="sr">On a large screen the boundary moves as you scroll. Arrow keys step phase by phase.</p>
+
+  <header class="bar"><span>ZA — <a href="#work">Work</a> / Case 02</span><span class="jump"><a href="#adventemr">Case 01 AdventEMR</a> · <a href="#work">Case 03 RecruitSy</a></span></header>
+  <div class="rs-title">
+    <h2 class="d">Voiced</h2>
+    <p>Social video · TestFlight only — not on the public App Store<i class="src">Site</i><span class="surf web">Web</span><span class="surf">Mobile</span><span class="surf ai">AI</span></p>
+  </div>
+
+  <div class="rs-notes">
+    <div class="ng">
+      <h3>Brief</h3>
+      <div class="ln">— posts, communities, messaging, live audio and video<i class="src">Repo</i></div>
+      <div class="ln">— Flutter mobile, Next.js web, core API<i class="src">Repo</i></div>
+      <div class="ln">— media belongs in the cloud, not on the phone<i class="src">Site</i></div>
+    </div>
+    <div class="ng">
+      <h3>Storage reality</h3>
+      <div class="ln">— uploads to object storage; FFmpeg to HLS<i class="src">Repo</i></div>
+      <div class="ln">— live video: short rolling window on disk<i class="src">Site</i></div>
+      <div class="ln">— group calls store nothing by default<i class="src">Site</i></div>
+    </div>
+    <div class="ng">
+      <h3>Decisions</h3>
+      <div class="ln">— heavy work in optional services, not the request path<i class="src">Repo</i></div>
+      <div class="ln">— separate realtime plane for calls and Spaces<i class="src">Repo</i></div>
+      <div class="ln">— feed ranking outside the API hot path<i class="src">Repo</i></div>
+      <div class="ln">— stubs until Stripe, LiveKit, or payer keys are real<i class="src">Repo</i></div>
+    </div>
+  </div>
+
+  <div class="rs-pre" id="vd-pre">
+    <div class="big d">Social platform</div>
+    <p>— the brief, Phase 0 · originals plus renditions do not shrink total stored size<i class="src">Site</i></p>
+  </div>
+  <div class="rs-out rs-out-caps" id="vd-out">
+    <div class="lab"><i aria-hidden="true"></i>TestFlight · building</div>
+    <p class="sub"><b>HLS</b> from cloud uploads · <b>Spaces</b> and group calls on LiveKit or self-hosted SFU · <b>For You</b> feed ranked off-path<i class="src">Repo</i></p>
+  </div>
+
+  <div class="gap is-hidden" id="vd-gap">Private repos — detail on request.</div>
+
+  <div class="future" role="note" aria-label="Voiced follow-up">
+    <h3>Still in progress <span class="dsk">→</span><span class="mob">↓</span></h3>
+    <div class="ln">— optional integrations described only when keys and contracts are real<i class="src">Repo</i></div>
+  </div>
+
+  <div class="ba" id="vd-ba" hidden>
+    <span class="m">Reduced motion</span>
+    <button type="button" data-ba="before" aria-pressed="false">Before</button>
+    <button type="button" data-ba="after" aria-pressed="true">After</button>
+  </div>
+
+  <div class="axis" aria-hidden="true">
+    <div class="line"></div>
+    <div class="done"></div>
+    <span class="span4 dsk">Phases 0 → TestFlight <i class="src">Repo</i></span>
+    <span class="tk on" data-p="0" style="--dx:0px;--my:248px"></span>
+    <span class="tl" style="--lx:0px"><b>Phase 0</b>brief</span>
+    <span class="tk" data-p="0.25" style="--dx:568px;--my:794px"></span>
+    <span class="tl" style="--lx:544px"><b>Phase 1</b>core API</span>
+    <span class="tk" data-p="0.5" style="--dx:803px;--my:1020px"></span>
+    <span class="tl" style="--lx:779px"><b>Phase 2</b>media</span>
+    <span class="tk" data-p="0.75" style="--dx:984px;--my:1194px"></span>
+    <span class="tl" style="--lx:960px"><b>Phase 3</b>live</span>
+    <span class="tk end" data-p="1" style="--dx:1136px;--my:1340px"></span>
+    <span class="tl" style="--lx:1016px;--ta:right"><b>Now</b>TestFlight</span>
+  </div>
+</section>
+</div>
+</div>
+</div>
+
+<div class="body wrap" id="voiced-body">
+  <div class="row"><div class="k"><span>01</span>Problem</div>
+    <h3>Social video that scales past the phone.</h3>
+    <p class="t">Posted video cannot live on device storage forever. Keeping both originals and streaming renditions means posting does not shrink the total stored footprint — and live plus group realtime need a design that does not retain everything by default.<i class="src">Site · Repo</i></p>
+  </div>
+  <div class="row"><div class="k"><span>02</span>Decision</div>
+    <h3>Object storage plus workers. Realtime on its own plane.</h3>
+    <p class="t">Uploads land in cloud object storage; background workers transcode to HLS. The core API validates users, then delegates calls, live video, translation, and recommendations over authenticated service-to-service calls.<i class="src">Repo</i></p>
+  </div>
+  <div class="row"><div class="k"><span>03</span>Trade-off</div>
+    <h3>Many repos, one umbrella stack.</h3>
+    <p class="t">Voiced coordinates many small services — core API, realtime, live video, translation, ads — through Docker compose and shared schema. That operational cost buys responsiveness and lets each plane fail or deploy independently.<i class="src">Repo</i></p>
+  </div>
+  <div class="row"><div class="k"><span>04</span>Shipped</div>
+    <div class="caps">
+      <div><div class="v">Clients</div><div class="c">Flutter on TestFlight, Next.js web, ads manager UI<i class="src">Repo · Site</i></div></div>
+      <div><div class="v">Video</div><div class="c">B2 uploads, FFmpeg HLS, adaptive live ladders<i class="src">Repo</i></div></div>
+      <div><div class="v">Realtime</div><div class="c">Spaces, group calls, voice posts and voice notes in chat<i class="src">Repo</i></div></div>
+      <div><div class="v">Translation</div><div class="c">Self-hosted text and speech stack; LiveKit caption worker<i class="src">Repo</i></div></div>
+    </div>
+  </div>
+  <div class="row"><div class="k"><span>05</span>Do differently</div>
+    <h3>Name what is stubbed.</h3>
+    <p class="t">Stripe, LiveKit, and external search stay mocked in dev and CI until keys are real — I do not describe those as production rollouts before contracts land.<i class="src">Repo</i></p>
+  </div>
+  <p class="case-actions row-know"><a class="btn" href="projects/voiced.html">Know more <span aria-hidden="true">→</span></a></p>
+</div>
+<p class="casefoot"><span>s(t) = 2λ√(αt) — the front moves like the phase boundary in the IEEE HOLM 2024 paper · <a href="https://doi.org/10.1109/HOLM56222.2024.10768556">DOI 10.1109/HOLM56222.2024.10768556</a></span></p>
 
 <div class="scrub" id="work">
 <div class="pin">
@@ -183,7 +386,7 @@
   <button class="handle" id="rs-handle" type="button" role="slider" aria-label="Time on RecruitSy" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="Month 0 of 4: building"><span class="ar" aria-hidden="true">‹</span><span id="rs-date">Month 0</span><span class="ar" aria-hidden="true">›</span></button>
   <p class="sr">On a large screen the boundary moves as you scroll. Arrow keys step month by month. The first tick is Month 0.</p>
 
-  <header class="bar"><span>ZA — <a href="#work">Work</a> / Case 03</span><span class="jump"><a href="#top">Hero</a> · <a href="#adventemr-feature">AdventEMR</a> · <a href="#voiced-feature">Voiced</a> · <a href="#ivote">Case 04 iVote</a></span></header>
+  <header class="bar"><span>ZA — <a href="#work">Work</a> / Case 03</span><span class="jump"><a href="#top">Hero</a> · <a href="#adventemr">Case 01 AdventEMR</a> · <a href="#voiced">Case 02 Voiced</a> · <a href="#ivote">Case 04 iVote</a></span></header>
   <div class="rs-title">
     <h2 class="d">RecruitSy</h2>
     <p>AI HR platform · DthreeX · Birmingham, UK<i class="src">CV</i><span class="surf ai">AI</span></p>
